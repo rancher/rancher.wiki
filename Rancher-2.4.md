@@ -21,5 +21,6 @@ The industry has agreed the CIS Kubernetes benchmark is the standard for hardeni
 New Rancher HA installations can be installed on K3s clusters with external SQL databases. Simplifies cluster administration with no need to operate etcd. Management of the database can be offloaded to hosted solutions like RDS running MySQL. 
 
 ## Authorization improvements:
+
 * Admins can create and customize global roles within Rancher.
 * Rancher admins can assign groups to global roles. This will allow for the Rancher Admin role to be assigned to a group.
