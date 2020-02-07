@@ -1,26 +1,26 @@
 # About docker machine
 
-### what do we use it for?
+### What do we use it for?
 
 We use docker machine for provisioning nodes for RKE clusters.
 
-### why not contribute to upstream docker machine?
+### Why not contribute to upstream docker machine?
 
 the original docker machine is not maintained, and any PRs for it will likely not be accepted
 
 # Running docker machine on rancher locally
+**NOTE**: docker-machine has been renamed to rancher-machine (refer [this](https://github.com/rancher/rancher/commit/938edb053b39939ca90c2be130995236cae4b109) commit).  
+When running rancher locally from an IDE, rancher will use whichever rancher-machine binary is available to it.
+To check where this is, one can run `which rancher-machine`.
 
-When running rancher locally from an IDE, rancher will use whichever docker-machine binary is available to it.
-To check where this is, one can run `which docker-machine`.
+If you are developing rancher-machine and would like rancher to run your version, you must first make the binary:
 
-If you are developing docker-machine and would like rancher to run your version, you must first make the binary:
-
-1. Clone the rancher fork repo into `$GOPATH/src/github.com/docker/machine`
-2. `cd $GOPATH/src/github.com/docker/machine/cmd/docker-machine` 
+1. Clone the rancher fork repo.
+2. In that repo, `cd $cmd/rancher-machine` 
 3. `go build`
-4. Copy the resulting binary (docker-machine) to the path that was returned by `which docker-machine`. This path is likely /usr/local/bin.
+4. Copy the resulting binary (rancher-machine) to the path that was returned by `which rancher-machine`. This path is likely /usr/local/bin.
 
-Now, rancher should use your version of docker-machine.
+Now, rancher should use your version of rancher-machine.
 
 # Dynamically generated driver schemas
 
