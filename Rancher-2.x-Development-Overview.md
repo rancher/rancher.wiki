@@ -161,12 +161,11 @@ In many cases there will be two different controllers dealing with the same reso
 
 ## Number of controllers running in an HA setup
 
-Much like the contexts, we have:
+In an HA setup with multiple management servers we will run:
 
-* A single [management controller using the management context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L224-L237).
-* A [management controller using the scaled context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L176) per management server.
-* A [user controller](https://github.com/rancher/rancher/blob/79a740b1e6010a4376a781ec96b5a5b5174b4bbb/pkg/clustermanager/manager.go#L184-L194) per downstream cluster. Technically the user controller runs on all pods but only one pod is selected as the owner of a given downstream cluster, others are registered as followers.
-
+* One set of [management-controllers using the management context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L224-L237) on currently elected leader of management servers
+* One set of [controllers using the scaled context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L176) on every management server
+* One set of [user-controllers for each downstream cluster](https://github.com/rancher/rancher/blob/79a740b1e6010a4376a781ec96b5a5b5174b4bbb/pkg/clustermanager/manager.go#L184-L194). One management server is selected as the owner of a given downstream cluster through peer syncing.
 
 # Writing Tests
 
