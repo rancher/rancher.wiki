@@ -15,7 +15,7 @@ or to test changes to our helm chart.
 If you have made local code changes that you wish to deploy locally: 
 
 * Go to scripts/ci and comment out `./test` to make things faster
-* Run `make ci`, this will take a while and build a `rancher/rancher:dev` image
+* Run `make ci`, this will take a while and build a `rancher/rancher:dev` image, you must wait until make finishes.
   * If you deploy locally it will automatically pull that docker image
   * If you want to deploy in the cloud you'll need to push that up to your own docker hub and update the `rancherImage` in values.yaml to match, and set `rancherImagePullPolicy: "Always"`.
 * Any subsequent code changes will require a rebuild of the docker image
@@ -39,12 +39,16 @@ Now install cert-manager
     helm install stable/cert-manager  --name cert-manager  --namespace kube-system  --version v0.5.2
     kubectl -n kube-system rollout status deploy/cert-manager
 
-From your rancher dir, change versions in rancher/chart/chart.yaml to `"dev"` and `appVersion` to your custom image tag ('latest' is default) then:
+For a custom chart, in your rancher dir change versions in rancher/chart/chart.yaml to `"dev"` and `appVersion` to your custom image tag ('latest' is default) then:
 
     helm install --dry-run ./chart -n rancher
     helm install ./chart -n rancher --namespace cattle-system --set hostname=localhost
     kubectl -n cattle-system rollout status deploy/rancher
     # Wait for this to complete...
+
+Alternatively for only a custom image, you can deploy via the standard chart:
+
+     helm install rancher-latest/rancher --name rancher --namespace cattle-system --set hostname=localhost --set rancherImage=username/imagename --set rancherImageTag=latest --set rancherImagePullPolicy=Always
 
 Now expose deployment. For a local deploy you should be able to use an LB: 
 
