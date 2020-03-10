@@ -15,7 +15,7 @@ To check where this is, one can run `which rancher-machine`.
 
 If you are developing rancher-machine and would like rancher to run your version, you must first make the binary:
 
-1. Clone the rancher fork repo.
+1. Clone the rancher fork repo. https://github.com/rancher/machine
 2. In that repo, `cd $cmd/rancher-machine` 
 3. `go build`
 4. Copy the resulting binary (rancher-machine) to the path that was returned by `which rancher-machine`. This path is likely /usr/local/bin.
