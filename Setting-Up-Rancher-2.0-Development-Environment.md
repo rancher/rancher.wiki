@@ -26,7 +26,7 @@ This page will go over setting up your environment for development work on the c
   export PATH=${GOPATH//://bin:}/bin:$PATH
   ```
 - ### Kubernetes
-  The local Rancher instance will be hosted in a local installation of kubernetes, which can be setup in a variety of ways: https://kubernetes.io/docs/setup/#learning-environment. The easiest 2 ways on a Mac are Docker-for-Mac and k3d. 
+  The local Rancher instance will be hosted in an installation of Kubernetes. Typically this will be done with a local cluster, but you can also launch one in the cloud and simply point your Kubeconfig there. A local cluster can be setup in a variety of ways: https://kubernetes.io/docs/setup/#learning-environment. The easiest 2 ways on a Mac are Docker-for-Mac and k3d:
   - [k3d](https://github.com/rancher/k3d)
     - The big advantage of k3d, besides the speed of k3s, is that you can create a multi-cluster setup locally. The downside is that you won't have the full K8's feature set, see the [k3s repo](https://github.com/rancher/k3s) for more info on that. The readme has install instructions, note that you'll have to point Rancher at the custom kube config since it lives in a non-standard location. 
   - [Docker for Mac](https://docs.docker.com/install/#supported-platforms)
