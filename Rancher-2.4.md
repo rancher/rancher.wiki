@@ -1,3 +1,14 @@
+# Schedule
+* Shipped: Mar 30, 2020
+
+# Milestones
+
+* [2.4 Milestone](https://github.com/rancher/rancher/milestone/182)
+
+# Release Notes
+
+* [2.4.0 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.4.0)
+
 # Release Goals
 
 Rancher 2.4 continues the journey of bringing multi-cluster management and a consistent managed Kubernetes everywhere. 
