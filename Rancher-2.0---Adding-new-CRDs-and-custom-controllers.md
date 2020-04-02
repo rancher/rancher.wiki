@@ -18,6 +18,8 @@ types.Namespaced
 ProjectName string `json:"projectName" norman:"type=reference[project]"
 ```
 
+> NOTE: Rancher norman store adds a field named `type` which holds the value of a schema type, for each CRD. So make sure your CRD doesn't have a field named `type`
+
 It should have the norman tag referencing the project
 
 Any instance you create for this CRD will be created in the management plane. The controller for this CRD can be added in management, or under user package within controllers. This can be decided based on whether CRUDing this resource, causes a controller to CRUD a resource in the cluster.
