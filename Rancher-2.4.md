@@ -7,6 +7,7 @@
 
 # Release Notes
 
+* [2.4.2 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.4.2)
 * [2.4.0 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.4.0)
 
 # Release Goals
