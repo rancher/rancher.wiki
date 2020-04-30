@@ -35,16 +35,16 @@ First let's inspect the App spec struct defined in rancher/types:
 
 
 `type AppSpec struct {
-  ProjectName         string
-  Description         string
-  TargetNamespace     string
-  ExternalID          string
-  **Files**               map[string]string
-  **Answers **            map[string]string
-  Wait                bool
-  Timeout             int
-  AppRevisionName     string
-  Prune               bool
-  MultiClusterAppName string
-  **ValuesYaml**          string
+    ProjectName         string
+    Description         string
+    TargetNamespace     string
+    ExternalID          string
+    **Files**               map[string]string
+    **Answers **            map[string]string
+    Wait                bool
+    Timeout             int
+    AppRevisionName     string
+    Prune               bool
+    MultiClusterAppName string
+    **ValuesYaml**          string
 }`
