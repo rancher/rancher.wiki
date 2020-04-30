@@ -19,7 +19,17 @@ The second way to override a default is by using an inputted values file. Not to
 
 `helm install -f customvalues.yaml redisexample ./redis`
 
-## Rancher's App
+## How Rancher uses helm
+
+Rancher introduces a additional concept to our charts- the Questions.yaml. The Questions.yaml has three main fields that can be used or not used in any combination:
+1. `rancher_min_version`
+2. `rancher_max_version`
+3. `questions`
+
+1 and 2 are the rancher versions that the chart is constrained to.
+3 contains something similar to values, except each value is accompanied by a question and can have sub-questions.
+
+### Rancher's App
 
 First let's inspect the App spec struct defined in rancher/types:
 type AppSpec struct {
