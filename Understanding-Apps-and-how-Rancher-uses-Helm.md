@@ -19,4 +19,21 @@ The second way to override a default is by using an inputted values file. Not to
 
 `helm install -f customvalues.yaml redisexample ./redis`
 
-## Rancher's App CRD
+## Rancher's App
+
+First let's inspect the App spec struct defined in rancher/types:
+
+type AppSpec struct {
+	ProjectName         string            `json:"projectName,omitempty" norman:"type=reference[/v3/schemas/project]"`
+	Description         string            `json:"description,omitempty"`
+	TargetNamespace     string            `json:"targetNamespace,omitempty"`
+	ExternalID          string            `json:"externalId,omitempty"`
+	Files               map[string]string `json:"files,omitempty"`
+	Answers             map[string]string `json:"answers,omitempty"`
+	Wait                bool              `json:"wait,omitempty"`
+	Timeout             int               `json:"timeout,omitempty" norman:"min=1,default=300"`
+	AppRevisionName     string            `json:"appRevisionName,omitempty" norman:"type=reference[/v3/project/schemas/apprevision]"`
+	Prune               bool              `json:"prune,omitempty"`
+	MultiClusterAppName string            `json:"multiClusterAppName,omitempty" norman:"type=reference[/v3/schemas/multiclusterapp]"`
+	ValuesYaml          string            `json:"valuesYaml,omitempty"`
+}
