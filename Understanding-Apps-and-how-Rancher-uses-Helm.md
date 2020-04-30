@@ -34,7 +34,7 @@ Rancher introduces a additional concept to our charts- the Questions.yaml. The Q
 First let's inspect the App spec struct defined in rancher/types:
 
 
-`type AppSpec struct {
+type AppSpec struct {
     ProjectName         string
     Description         string
     TargetNamespace     string
@@ -47,4 +47,4 @@ First let's inspect the App spec struct defined in rancher/types:
     Prune               bool
     MultiClusterAppName string
     **ValuesYaml**          string
-}`
+}
