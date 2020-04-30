@@ -35,9 +35,7 @@ First let's inspect the App spec struct defined in rancher/types:
 
 
 `type AppSpec struct {
-
   ProjectName         string
-
   Description         string
   TargetNamespace     string
   ExternalID          string
