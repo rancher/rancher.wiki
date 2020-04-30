@@ -4,6 +4,7 @@ The goal of this write-up is to explain how rancher interfaces with helm through
 ## How Helm values are configured
 First, it is helpful to understand how helm configures values. This should be just enough helm knowledge to understand apps and is mostly reduces/paraphrases information found here: https://helm.sh/docs/helm/helm_install/
 
+### Values yaml
 Helm charts contain a Values.yaml. This yaml defines fields that can be referenced from the chart. If a Values.yaml variable is reference within a chart, its default will be used unless it is otherwise set by the user. 
 
 ### Helm install that would use default values
