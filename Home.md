@@ -24,4 +24,4 @@ Welcome to the Rancher wiki!
 
 [[Dev guide to deploying Rancher via Helm]]
 
-[[Understanding How Rancher Configures Helm Charts] ]
+[[Understanding How Rancher Configures Helm Charts]]
