@@ -39,8 +39,10 @@ type AppSpec struct {
     Description         string
     TargetNamespace     string
     ExternalID          string
-    **Files**               map[string]string
-    **Answers **            map[string]string
+    Files               map[string]string
+    
+***
+Answers             map[string]string
     Wait                bool
     Timeout             int
     AppRevisionName     string
