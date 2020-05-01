@@ -60,7 +60,7 @@ The UI for Apps is created by parsing the questions.yaml. The user can then fill
 In the UI, an app can only exclusively be created with a ValuesYaml OR Answers.
 
 ### Rancher Apps in the CLI
-The CLI accepts an two additional inputs, an answers.yaml and --set flag. Answers.yaml will simply be parsed and added to the answers map. --set can be used as it is with helm.
+The CLI accepts an two additional inputs, an answers.yaml and --set flag. Answers.yaml will simply be parsed and added to the answers map. --set can be also be used to add to the answers map.
 
 Questions that have not received a value from a passed in answers.yaml or passed in values yaml, will be asked sequentially. If --no-prompt is used, then the questions that have not received a value will automatically be assigned defaults. 
 
