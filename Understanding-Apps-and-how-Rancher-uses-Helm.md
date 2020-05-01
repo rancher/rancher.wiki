@@ -31,22 +31,18 @@ Rancher introduces a additional concept to our charts- the Questions.yaml. The Q
 
 ### Rancher's App
 
-First let's inspect the App spec struct defined in rancher/types:
+First let's inspect the App spec struct defined in rancher/types. The App Spec contains the following fields:
 
 
-type AppSpec struct {
     ProjectName         string
     Description         string
     TargetNamespace     string
     ExternalID          string
     Files               map[string]string
-    
-***
-Answers             map[string]string
+    Answers             map[string]string
     Wait                bool
     Timeout             int
     AppRevisionName     string
     Prune               bool
     MultiClusterAppName string
     **ValuesYaml**          string
-}
