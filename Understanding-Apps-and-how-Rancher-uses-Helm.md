@@ -45,5 +45,5 @@ First let's inspect the App spec struct defined in rancher/types. The App Spec c
         AppRevisionName     string
         Prune               bool
         MultiClusterAppName string
-        **ValuesYaml**          string
+        ValuesYaml          string
     }
