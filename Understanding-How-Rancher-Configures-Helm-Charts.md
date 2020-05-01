@@ -49,7 +49,7 @@ First let's inspect the App spec struct defined in rancher/types. The App Spec c
         ValuesYaml          string
     }
 
-Four of these fields are worth understanding when it comes to how rancher passes values down to helm: Answers, and ValuesYaml
+Two of these fields are worth understanding when it comes to how rancher passes values down to helm: Answers, and ValuesYaml
 
 Answers are values for each variable in questions.yaml's questions field.
 ValuesYaml is a string contains an actual yaml.
