@@ -21,7 +21,8 @@ The second way to override a default is by using an inputted values file. Not to
 
 ## How Rancher uses helm
 
-Rancher introduces a additional concept to our charts- the Questions.yaml. The Questions.yaml has three main fields that can be used or not used in any combination:
+### questions.yaml
+Rancher introduces a additional concept to our charts- the questions.yaml. The questions.yaml has three main fields that can be used or not used in any combination:
 1. `rancher_min_version`
 2. `rancher_max_version`
 3. `questions`
