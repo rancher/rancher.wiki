@@ -23,3 +23,5 @@ Welcome to the Rancher wiki!
 [[Developing Docker Machine]]
 
 [[Dev guide to deploying Rancher via Helm]]
+
+[[Understanding How Rancher Configures Helm Charts] ]
