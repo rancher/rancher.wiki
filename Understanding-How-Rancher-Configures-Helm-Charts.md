@@ -71,5 +71,8 @@ For valuesYaml, rancher downloads the content into an actual file and sends feed
 ## When creating system-charts
 Usually when creating a system-chart, you would only use questions.yaml to specify min and max versions of rancher. Since the system charts are deployed on the backend and will probably not be installed using the UI or CLI, there is no need include questions. If you want to specify a default, you can specify them in the Values.yaml.
 
+## Ranchers charts:
+System Charts: https://github.com/rancher/system-charts
+Library Charts: https://github.com/rancher/charts
 ### Notes
 * If one wanted to assign a value to a variable that was not in questions.yaml but was in Values.yaml, they would probably be able to by adding the field to the "Edit as Yaml" form in the UI or passing in a values yaml via the CLI.
