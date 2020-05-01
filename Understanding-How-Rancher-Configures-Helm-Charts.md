@@ -60,10 +60,14 @@ The UI for Apps is created by parsing the questions.yaml. The user can then fill
 In the UI, an app can only exclusively be created with a ValuesYaml OR Answers.
 
 ### Rancher Apps in the CLI
-The CLI accepts an additional input, an answers.yaml. This will simply be parsed and added to the answers map.
+The CLI accepts an two additional inputs, an answers.yaml and --set flag. Answers.yaml will simply be parsed and added to the answers map. --set can be used as it is with helm.
+
 Questions that have not received a value from a passed in answers.yaml or passed in values yaml, will be asked sequentially. If --no-prompt is used, then the questions that have not received a value will automatically be assigned defaults. 
 
 The main difference between deploying apps in the UI and the CLI, is that in the CLI they can be given BOTH a ValuesYaml.
+
+Precedence when a value is assigned by more than one source:
+answers.yaml > --set > Values.yaml
 
 ### Rancher's Helm Controller
 For every key-value pair in answers. rancher feeds --set key=value.
@@ -75,5 +79,6 @@ Usually when creating a system-chart, you would only use questions.yaml to speci
 ## Ranchers charts:
 System Charts: https://github.com/rancher/system-charts
 Library Charts: https://github.com/rancher/charts
+
 ### Notes
 * If one wanted to assign a value to a variable that was not in questions.yaml but was in Values.yaml, they would probably be able to by adding the field to the "Edit as Yaml" form in the UI or passing in a values yaml via the CLI.
