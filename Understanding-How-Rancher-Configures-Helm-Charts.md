@@ -22,7 +22,7 @@ The second way to override a default is by using an inputted values file. Not to
 ## How Rancher uses helm
 
 ### questions.yaml
-Rancher introduces a additional concept to our charts- the questions.yaml. The questions.yaml has three main fields that can be used or not used in any combination:
+Rancher introduces an additional concept to our charts- the questions.yaml. The questions.yaml has three main fields that can be used or not used in any combination:
 1. `rancher_min_version`
 2. `rancher_max_version`
 3. `questions`
@@ -64,7 +64,7 @@ The CLI accepts an two additional inputs, an answers.yaml and --set flag. Answer
 
 Questions that have not received a value from a passed in answers.yaml or passed in values yaml, will be asked sequentially. If --no-prompt is used, then the questions that have not received a value will automatically be assigned defaults. 
 
-The main difference between deploying apps in the UI and the CLI, is that in the CLI they can be given BOTH a ValuesYaml.
+The main difference between deploying apps in the UI and the CLI, is that in the CLI they can be given BOTH a ValuesYaml and answers.
 
 Precedence when a value is assigned by more than one source:
 answers.yaml > --set > Values.yaml
@@ -74,7 +74,7 @@ For every key-value pair in answers. rancher feeds --set key=value.
 For valuesYaml, rancher downloads the content into an actual file and sends feeds it to helm using -f.
 
 ## When creating system-charts
-Usually when creating a system-chart, you would only use questions.yaml to specify min and max versions of rancher. Since the system charts are deployed on the backend and will probably not be installed using the UI or CLI, there is no need include questions. If you want to specify a default, you can specify them in the Values.yaml.
+Usually when creating a system-chart, you would only use questions.yaml to specify min and max versions of rancher. System-charts tend to be more opinionated and not all of them are configured by users in the UI, questions are usually not included. If you want to specify a default, you can specify them in the Values.yaml.
 
 ## Ranchers charts:
 System Charts: https://github.com/rancher/system-charts
@@ -82,4 +82,4 @@ System Charts: https://github.com/rancher/system-charts
 Library Charts: https://github.com/rancher/charts
 
 ### Notes
-* If one wanted to assign a value to a variable that was not in questions.yaml but was in Values.yaml, they would probably be able to by adding the field to the "Edit as Yaml" form in the UI or passing in a values yaml via the CLI.
+* If one wanted to assign a value to a variable that was not in questions.yaml but was in Values.yaml, they should be able to by adding the field to the "Edit as Yaml" form in the UI or passing in a values yaml via the CLI.
