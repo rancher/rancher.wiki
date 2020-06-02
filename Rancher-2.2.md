@@ -8,6 +8,9 @@
 
 # Release Notes
 
+* [2.2.13 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.13)
+* [2.2.12 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.12)
+* [2.2.11 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.11)
 * [2.2.10 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.10)
 * [2.2.9 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.9)
 * [2.2.8 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.2.8)
