@@ -139,7 +139,7 @@ Once changes to `rancher/types` have been committed, you must upgrade types in t
 - ### Install rancher-helm
   - Clone https://github.com/rancher/helm into $GOPATH/src/k8s.io. __You must be in the k8s path!__
   - Change to rancher-2.14 branch (this might change in future, check repo)
-  - Run `make bootstrap build`
+  - Run `GO111MODULE="off" make bootstrap build`
   - Rename bin/tiller & bin/helm to bin/rancher-tiller & bin/rancher-helm
   - Copy bin/rancher-tiller & bin/rancher-helm to /usr/local/bin and chmod u+x
   - Alternatively you can run `make build-cross` and use `_dist/darwin-amd64/rancher-tiller`
@@ -215,7 +215,9 @@ e.g. `cowhand_github types` will open your browser to `https://github.com/ranche
 
 ### activate
 ```sh
-source $RANCHER_VENV_DIR/bin/activate
+function cowhand_activate {
+  source $RANCHER_VENV_DIR/bin/activate
+}
 ```
 this activates your rancher virtual environment
 
