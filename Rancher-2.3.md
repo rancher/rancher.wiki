@@ -6,6 +6,8 @@
 * [2.3 Milestone](https://github.com/rancher/rancher/milestone/153)
 
 # Release Notes
+
+* [2.3.8 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.3.8)
 * [2.3.7 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.3.7)
 * [2.3.6 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.3.6)
 * [2.3.5 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.3.5)
