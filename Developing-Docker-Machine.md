@@ -8,8 +8,8 @@ We use docker machine for provisioning nodes for RKE clusters.
 
 the original docker machine is not maintained, and any PRs for it will likely not be accepted
 
-# Running docker machine on rancher locally
-**NOTE**: docker-machine has been renamed to rancher-machine (refer [this](https://github.com/rancher/rancher/commit/938edb053b39939ca90c2be130995236cae4b109) commit).  
+# Running rancher-machine with Rancher locally
+**NOTE**: docker-machine has been renamed to rancher-machine (refer to [this](https://github.com/rancher/rancher/commit/938edb053b39939ca90c2be130995236cae4b109) commit).  
 When running rancher locally from an IDE, rancher will use whichever rancher-machine binary is available to it.
 To check where this is, one can run `which rancher-machine`.
 
