@@ -104,6 +104,9 @@ As discussed above, we primarily use GoLand for development. There are a few thi
 ## Run!
 Start the build in GoLand. The service will be available at http://localhost:8080. Ignore the scary cert warning (or use ngrok as a way around.
 
+### Changing to rancher-machine
+When you are adding a new cluster, you might not see all of the drivers (for e.g. Digital Ocean). To see all the drivers to create a cluster on different cloud providers, switch to rancher-machine by following instructions on this [page](https://github.com/rancher/rancher/wiki/Developing-Docker-Machine#running-docker-machine-on-rancher-locally)
+
 ### Changing the password
 You have the option here to change the password (from the default of `admin`). If you are running rancher on AWS or any other external hosting, or it in any way is available to the outside world, you _must_ change this, or you will have an _extremely_ bad and expensive time, with many large unwanted nodes and workloads spun up in short order. Note, however, that the tests expect the default username/password combo of `admin`/`admin`, and so if you are running in a way that the instance is not available to the outside world and does not have any production keys, you can simply re-enter the password as `admin`
 
