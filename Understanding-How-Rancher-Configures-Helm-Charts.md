@@ -62,6 +62,36 @@ In the UI, an app can only exclusively be created with a ValuesYaml OR Answers.
 ### Rancher Apps in the CLI
 The CLI accepts an two additional inputs, an answers.yaml and --set flag. Answers.yaml will simply be parsed and added to the answers map. --set can be also be used to add to the answers map.
 
+For example, to set answers for a questions.yaml with contents including: 
+
+```
+questions:
+- variable: usePassword
+  default: "true"
+  description: "Use password authentication"
+  type: boolean
+  required: true
+  label: Enable Redis Password
+  show_subquestion_if: true
+  group: "Redis Master Settings"
+  subquestions:
+  - variable: password
+    default: ""
+    required: true
+    description: "password will be auto-generated if not specified"
+    type: password
+    label: Redis Password
+```
+
+You would set the contents of your answers.yaml to:
+```
+{
+"usePassword": "true",
+"password": "",
+}
+```
+The answers yaml is the keys and values for all the variables you would like to set without individually using --set or default values yaml and these will differ from chart to chart.
+
 Questions that have not received a value from a passed in answers.yaml or passed in values yaml, will be asked sequentially. If --no-prompt is used, then the questions that have not received a value will automatically be assigned defaults. 
 
 The main difference between deploying apps in the UI and the CLI, is that in the CLI they can be given BOTH a ValuesYaml and answers.
