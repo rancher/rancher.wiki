@@ -1,3 +1,14 @@
+# Schedule
+* Shipped: Oct 5, 2020
+
+# Milestones
+
+* [2.5 Milestone](https://github.com/rancher/rancher/milestone/200)
+
+# Release Notes
+
+* [2.5.0 Release Notes](https://github.com/rancher/rancher/releases/tag/v2.5.0)
+
 # Release Goals
 
 Rancher 2.5 is focused on managing Kubernetes resources at scale. As part of the transformation, Rancher will expose Kubernetes resources allowing for GitOps workflows to manage Rancher.
