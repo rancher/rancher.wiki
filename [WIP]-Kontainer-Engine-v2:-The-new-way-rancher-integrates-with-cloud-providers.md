@@ -3,7 +3,9 @@ KEv2 refers to our operators for managing cloud provider clusters and their inte
 
 Current operators:
 [EKS operator](https://github.com/rancher/eks-operator)
+
 [AKS operator - WIP](https://github.com/rancher/aks-operator)
+
 [GKE operator - WIP](https://github.com/rancher/gke-operator)
 
 KEv1 used pluggable GRPC server (drivers) and dynamic configs (really just interface maps in the CRD with a schema dynamically built depending on values retrieved from their driver).
