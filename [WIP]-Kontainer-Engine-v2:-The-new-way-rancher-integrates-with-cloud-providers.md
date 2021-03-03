@@ -33,6 +33,8 @@ Each operator project is imported into rancher as a package in go mods. Each ope
 EKSConfig                            *EKSClusterConfigSpec          `json:"eksConfig,omitempty" yaml:"eksConfig,omitempty"
 ````
 
+After adding such a field it will be necessary to run `go generate`.
+
 When cluster handlers run that do not apply to KEv2 clusters, they short circuit if they evaluate that a KEv2 config field is not nil. This indicates the cluster is a KEv2 cluster and will be handled by its own handler. Some logic checks the driver instead of the config field but it should be remembered that the driver field is on status and will not be set until it has entered its respective KEv2 handler.
 
 The two handlers every KEv2 cluster should hit are the refresh handler (actually a cronjob) and their respective KEv2 integration handler.
