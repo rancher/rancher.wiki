@@ -42,6 +42,7 @@ The tasks performed by the integration handler are as follows:
 * If the relevant config field is nil, short circuit
 * Check if operator app is installed in system namespace, install it if not, and keep it up to date.
 * If the driver field on status is empty, write it to status and update.
-* Create an instance of the actual config CRD, such as EKSClusterConfig, if one doesn't exist with the same id as the cluster in the `cattle-global-data` namespace. Otherwise, check if the config on the Cluster's spec does not match the spec on the EKSClusterConfig it is associated with, updated the EKSClusterConfig.
+* Create an instance of the actual config CRD, such as EKSClusterConfig, if one doesn't exist with the same id as the cluster in the `cattle-global-data` namespace. If it does exist, check if the config on the Cluster's spec does not match the spec on the EKSClusterConfig it is associated with, updated the EKSClusterConfig.
 * Check the phase on the object's status, propagate it as a condition on the Rancher Cluster object. If failureMessage is not empty then set the corresponding condition to false.
-
+* If the phase is not active, perform any necessary logic and re-enqueue.
+* If the phase is active check if serviceAccountToken on the Cluster object's status field is empty. If so generate it. If the info required to generate it is not available, re-enqueue or wait until it is; for EKS this would mean waiting until a secret exists that the operator creates containing a CACert and endpoint URL.
