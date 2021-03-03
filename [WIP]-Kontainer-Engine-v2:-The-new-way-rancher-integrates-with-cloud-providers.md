@@ -35,14 +35,14 @@ EKSConfig                            *EKSClusterConfigSpec          `json:"eksCo
 
 After adding such a field it will be necessary to run `go generate`.
 
-When cluster handlers run that do not apply to KEv2 clusters, they short circuit if they evaluate that a KEv2 config field is not nil. This indicates the cluster is a KEv2 cluster and will be handled by its own handler. Some logic checks the driver instead of the config field but it should be remembered that the driver field is on status and will not be set until it has entered its respective KEv2 handler.
+When cluster controllers run that do not apply to KEv2 clusters, they short circuit if they evaluate that a KEv2 config field is not nil. This indicates the cluster is a KEv2 cluster and will be handled by its own controller. Some logic checks the driver instead of the config field but it should be remembered that the driver field is on status and will not be set until it has entered its respective KEv2 controller.
 
-The two handlers every KEv2 cluster should hit are the refresh handler (actually a cronjob) and their respective KEv2 integration handler.
+The two handlers every KEv2 cluster should hit are the refresh CronJob) and their respective KEv2 integration controller.
 
-The integration handler manages an upstream cluster for a particular cluster provider based on its config spec. It uses a KEv2 operator by deploying it in the system namespace of the local cluster and managing an underlying instance of the operator's config CRD per cluster. This means if you have a rancher cluster of type EKSv2 and it's id is `c-asdf`, then the integration controller will create an `EKSClusterConfig` in the `cattle-global-data` namespace named `c-asdf` with a spec that matches the Cluster's `EKSClusterConfigSpec` field. The handler will update the `EKSClusterConfig` object whenever the Cluster object's `EKSClusterConfigSpec` field is updated.
+The integration controller manages an upstream cluster for a particular cluster provider based on its config spec. It uses a KEv2 operator by deploying it in the `cattle-system` namespace of the local cluster and managing an underlying instance of the operator's config CRD per cluster. This means if you have a rancher cluster of type EKSv2 and its id is `c-asdf`, then the integration controller will create an `EKSClusterConfig` in the `cattle-global-data` namespace named `c-asdf` with a spec that matches the Cluster's `EKSClusterConfigSpec` field. The handler will update the `EKSClusterConfig` object whenever the Cluster object's `EKSClusterConfigSpec` field is updated. The EKSClusterConfig object is totally maintained by Rancher and it is not intended that a rancher user interact with it directly.
 
-### Integration handler
-The tasks performed by the integration handler are as follows:
+### Integration Controller
+The tasks performed by the integration controller are as follows:
 * If the relevant config field is nil, short circuit
 * Check if operator app is installed in system namespace, install it if not, and keep it up to date.
 * If the driver field on status is empty, write it to status and update.
