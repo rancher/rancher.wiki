@@ -27,8 +27,21 @@ A KEv2 operator watches a CRD, such as `EKSClusterConfig`. When the CR of that t
 The status contains a field called `failureMessage`, if it is not empty then the cluster is failing in which ever state it is in. Updates can still be applied to the spec to try to resolve the failure.
 
 ## How does rancher integrate with the KEv2 Operators:
-Each operator project is imported into rancher as a package in go mods. Each operator's spec struct that it uses for provisioning is added to the rancher Cluster struct/CRD a config field. For example, the Cluster struct contains the field:
+Each operator project is imported into rancher as a package in go mods. Each operator's spec struct that it uses for provisioning is added to the rancher Cluster struct/CRD as a config field. For example, the Cluster struct contains the field:
 
 ```
 EKSConfig                            *EKSClusterConfigSpec          `json:"eksConfig,omitempty" yaml:"eksConfig,omitempty"
 ````
+
+When cluster handlers run that do not apply to KEv2 clusters, they short circuit if they evaluate that a KEv2 config field is not nil. This indicates the cluster is a KEv2 cluster and will be handled by its own handler. Some logic checks the driver instead of the config field but it should be remembered that the driver field is on status and will not be set until it has entered its respective KEv2 handler.
+
+The two handlers every KEv2 cluster should hit are the refresh handler (actually a cronjob) and their respective KEv2 integration handler.
+
+### Integration handler
+The tasks performed by the integration handler are as follows:
+* If the relevant config field is nil, short circuit
+* Check if operator app is installed in system namespace, install it if not, and keep it up to date.
+* If the driver field on status is empty, write it to status and update.
+* Create an instance of the actual config CRD, such as EKSClusterConfig, if one doesn't exist with the same id as the cluster in the `cattle-global-data` namespace. Otherwise, check if the config on the Cluster's spec does not match the spec on the EKSClusterConfig it is associated with, updated the EKSClusterConfig.
+* Check the phase on the object's status, propagate it as a condition on the Rancher Cluster object. If failureMessage is not empty then set the corresponding condition to false.
+
