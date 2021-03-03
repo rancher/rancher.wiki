@@ -37,7 +37,8 @@ When cluster handlers run that do not apply to KEv2 clusters, they short circuit
 
 The two handlers every KEv2 cluster should hit are the refresh handler (actually a cronjob) and their respective KEv2 integration handler.
 
-The integration handler u
+The integration handler manages an upstream cluster for a particular cluster provider based on its config spec. It uses a KEv2 operator by deploying it in the system namespace of the local cluster and managing an underlying instance of the operator's config CRD per cluster. This means if you have a rancher cluster of type EKSv2 and it's id is `c-asdf`, then the integration controller will create an `EKSClusterConfig` in the `cattle-global-data` namespace named `c-asdf` with a spec that matches the Cluster's `EKSClusterConfigSpec` field. The handler will update the `EKSClusterConfig` object whenever the Cluster object's `EKSClusterConfigSpec` field is updated.
+
 ### Integration handler
 The tasks performed by the integration handler are as follows:
 * If the relevant config field is nil, short circuit
@@ -46,4 +47,4 @@ The tasks performed by the integration handler are as follows:
 * Create an instance of the actual config CRD, such as EKSClusterConfig, if one doesn't exist with the same id as the cluster in the `cattle-global-data` namespace. If it does exist, check if the config on the Cluster's spec does not match the spec on the EKSClusterConfig it is associated with, updated the EKSClusterConfig.
 * Check the phase on the object's status, propagate it as a condition on the Rancher Cluster object. If failureMessage is not empty then set the corresponding condition to false.
 * If the phase is not active, perform any necessary logic and re-enqueue.
-* If the phase is active check if serviceAccountToken on the Cluster object's status field is empty. If so generate it. If the info required to generate it is not available, re-enqueue or wait until it is; for EKS this would mean waiting until a secret exists that the operator creates containing a CACert and endpoint URL.
+* If the phase is active check if `ServiceAccountToken` on the Cluster object's status field is empty. If so generate it. If the info required to generate it is not available, re-enqueue or wait until it is; for EKS this would mean waiting until a secret exists that the operator creates containing a CACert and endpoint URL.
