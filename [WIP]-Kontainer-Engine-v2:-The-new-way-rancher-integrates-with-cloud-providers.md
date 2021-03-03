@@ -37,6 +37,7 @@ When cluster handlers run that do not apply to KEv2 clusters, they short circuit
 
 The two handlers every KEv2 cluster should hit are the refresh handler (actually a cronjob) and their respective KEv2 integration handler.
 
+The integration handler u
 ### Integration handler
 The tasks performed by the integration handler are as follows:
 * If the relevant config field is nil, short circuit
