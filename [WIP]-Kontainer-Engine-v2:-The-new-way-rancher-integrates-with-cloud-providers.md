@@ -27,4 +27,6 @@ A KEv2 operator watches a CRD, such as `EKSClusterConfig`. When the CR of that t
 The status contains a field called `failureMessage`, if it is not empty then the cluster is failing in which ever state it is in. Updates can still be applied to the spec to try to resolve the failure.
 
 ## How does rancher integrate with the KEv2 Operators:
-Each operator project is imported into rancher as a package in go mods. Each operator's spec struct that it uses for provisioning is added to the rancher Cluster struct/CRD a config field. For example, the Cluster struct contains the field
+Each operator project is imported into rancher as a package in go mods. Each operator's spec struct that it uses for provisioning is added to the rancher Cluster struct/CRD a config field. For example, the Cluster struct contains the field:
+
+`EKSConfig                            *EKSClusterConfigSpec          `json:"eksConfig,omitempty" yaml:"eksConfig,omitempty"``
