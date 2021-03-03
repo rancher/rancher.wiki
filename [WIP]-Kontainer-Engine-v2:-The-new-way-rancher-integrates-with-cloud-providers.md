@@ -29,4 +29,6 @@ The status contains a field called `failureMessage`, if it is not empty then the
 ## How does rancher integrate with the KEv2 Operators:
 Each operator project is imported into rancher as a package in go mods. Each operator's spec struct that it uses for provisioning is added to the rancher Cluster struct/CRD a config field. For example, the Cluster struct contains the field:
 
-`EKSConfig                            *EKSClusterConfigSpec          `json:"eksConfig,omitempty" yaml:"eksConfig,omitempty"``
+```
+EKSConfig                            *EKSClusterConfigSpec          `json:"eksConfig,omitempty" yaml:"eksConfig,omitempty"
+````
