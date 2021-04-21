@@ -1,5 +1,5 @@
 Testing whether or not a new or existing image will be available for airgap deployments can be done locally.
-You can execute the following, interactive, `bash` script in the root of your `rancher` repository directory:
+You can execute the following `bash` script in the root of your `rancher` repository directory:
 
 ```bash
 #!/usr/bin/env bash
@@ -23,8 +23,9 @@ function check-branch {
     fi
 }
 
+# Add the "-i" flag before "rm" if you'd like to protect against accidental deletion.
 [ ! -d $HOME/bin ] && mkdir -p $HOME/bin
-[ -f $HOME/bin/data.json ] && rm -i $HOME/bin/data.json
+[ -f $HOME/bin/data.json ] && rm $HOME/bin/data.json
 
 check-branch $RANCHER_SYSTEM_CHARTS $RANCHER_SYSTEM_CHARTS_BRANCH
 check-branch $RANCHER_CHARTS $RANCHER_CHARTS_BRANCH
