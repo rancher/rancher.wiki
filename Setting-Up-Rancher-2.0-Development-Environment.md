@@ -467,6 +467,10 @@ cd () {
 }
 ```
 
+### Other
+
+For airgap, generating image lists, etc., check out [the specific page on the subject](https://github.com/rancher/rancher/wiki/Generating-Image-Lists-Locally-for-Airgap-and-More).
+
 # Gotchas
 `panic: creating CRD store customresourcedefinitions.apiextensions.k8s.io is forbidden: User "system:anonymous" cannot list customresourcedefinitions.apiextensions.k8s.io at the cluster scope`
 Check your kubectl context
