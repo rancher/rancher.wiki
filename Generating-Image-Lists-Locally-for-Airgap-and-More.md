@@ -30,6 +30,7 @@ check-branch $RANCHER_SYSTEM_CHARTS $RANCHER_SYSTEM_CHARTS_BRANCH
 check-branch $RANCHER_CHARTS $RANCHER_CHARTS_BRANCH
 
 curl -sLf https://releases.rancher.com/kontainer-driver-metadata/${RANCHER_METADATA_BRANCH}/data.json > $HOME/bin/data.json
+cd $RANCHER
 REPO=rancher TAG=dev go run $RANCHER/pkg/image/export/main.go \
     $RANCHER_SYSTEM_CHARTS $RANCHER_CHARTS \
     rancher/rancher:$SERVER_TAG rancher/rancher-agent:$AGENT_TAG
