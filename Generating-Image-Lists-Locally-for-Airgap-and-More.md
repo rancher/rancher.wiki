@@ -6,6 +6,7 @@ You can execute the following `bash` script in the root of your `rancher` reposi
 set -ex
 
 # Change these values to your needs and liking.
+RANCHER=$HOME/github.com/rancher/rancher
 RANCHER_SYSTEM_CHARTS=$HOME/github.com/rancher/system-charts
 RANCHER_CHARTS=$HOME/github.com/rancher/charts
 RANCHER_METADATA_BRANCH=dev-v2.5
@@ -13,8 +14,6 @@ RANCHER_SYSTEM_CHARTS_BRANCH=dev-v2.5
 RANCHER_CHARTS_BRANCH=dev-v2.5
 SERVER_TAG=v2.5-head
 AGENT_TAG=v2.5-head
-
-cd $(dirname "$0")
 
 function check-branch {
     if [ "$(cd $1; git branch --show-current)" != "$2" ]; then
@@ -31,7 +30,9 @@ check-branch $RANCHER_SYSTEM_CHARTS $RANCHER_SYSTEM_CHARTS_BRANCH
 check-branch $RANCHER_CHARTS $RANCHER_CHARTS_BRANCH
 
 curl -sLf https://releases.rancher.com/kontainer-driver-metadata/${RANCHER_METADATA_BRANCH}/data.json > $HOME/bin/data.json
-REPO=rancher TAG=dev go run $(dirname "$0"; pwd)/pkg/image/export/main.go $RANCHER_SYSTEM_CHARTS $RANCHER_CHARTS rancher/rancher:$SERVER_TAG rancher/rancher-agent:$AGENT_TAG
+REPO=rancher TAG=dev go run $RANCHER/pkg/image/export/main.go \
+    $RANCHER_SYSTEM_CHARTS $RANCHER_CHARTS \
+    rancher/rancher:$SERVER_TAG rancher/rancher-agent:$AGENT_TAG
 ```
 
 > **Note**: the above script was created during Rancher v2.5.x development. You may have to change the variables and paths to what works for your needs.
