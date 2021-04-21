@@ -1,5 +1,5 @@
 Testing whether or not a new or existing image will be available for airgap deployments can be done locally.
-You can execute the following `bash` script in the root of your `rancher` repository directory:
+You can execute the following `bash` script in any directory:
 
 ```bash
 #!/usr/bin/env bash
