@@ -102,6 +102,12 @@ As discussed above, we primarily use GoLand for development. There are a few thi
   - change program arguments to `--add-local=true`
   - add env variable `CATTLE_DEV_MODE` set to `30` (avoids losing cattle election in local dev env)
 
+### (Optional) Add k3d to the "Before launch" Section
+  Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
+  - `k3d cluster delete <dedicated-test-cluster-name>`
+  - `k3d cluster create <dedicated-test-cluster-name>`
+  - these external tools will execute before the rest of your build target starts
+
 
 ![](https://i.imgur.com/1lzSadD.png)
 
