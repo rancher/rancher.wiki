@@ -44,6 +44,22 @@ This page will go over setting up your environment for development work on the c
   Trash is a dependency management tool written by Rancher for use with rancher. You'll only need this if you're making changes to other rancher packages that rancher/rancher lists as dependencies. It is available for download here: https://github.com/rancher/trash/releases. Note that sometimes, you may have to run it twice, if for example, you get lots of unexpected changes after the first pass.
 - ### ngrok
   ngrok allows you to forward an external url to your local webservers. It is available here: https://ngrok.com. On MacOS it can be installed via homebrew with the command `brew cask install ngrok`. ngrok removes some of the difficulty of container networking. If you do not use ngrok, you will need to ensure you set up container port forwarding in order to be able to use kubectl to manange clusters underneath rancher (like the local dev cluster). Make sure to _create an account_ in order to have the full functionality. 
+The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. If not using a paid version of ngrok with domain reservation drop the hostname field and a ngrok will randomly generate one. 
+
+```yaml
+tunnels:
+    rancher:
+        addr: 8080
+        bind_tls: true
+        proto: http
+        hostname: <requires paid version>
+    webhook:
+        addr: https://localhost:9443
+        bind_tls: true
+        proto: http
+        hostname: <requires paid version>
+```
+
 - ### Helm v2 and Tiller (Rancher <=2.4)
   Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
