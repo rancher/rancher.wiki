@@ -60,6 +60,8 @@ tunnels:
         hostname: <requires paid version>
 ```
 
+You can also create an alias for rapid development with ngrok and rancher defaults: `alias ngrok-rancher="ngrok http https://localhost:8443"`
+
 - ### Helm v2 and Tiller (Rancher <=2.4)
   Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
