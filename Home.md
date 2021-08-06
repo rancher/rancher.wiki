@@ -25,3 +25,7 @@ Welcome to the Rancher wiki!
 [[Dev guide to deploying Rancher via Helm]]
 
 [[Understanding How Rancher Configures Helm Charts]]
+
+
+
+[Running the image export script for airgap locally](https://github.com/rancher/rancher/wiki/Generating-Image-Lists-Locally-for-Airgap-and-More)
