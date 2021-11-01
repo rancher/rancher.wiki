@@ -16,24 +16,6 @@ __note:__ handler-key means the handler ran for an object with an ID equal to ke
 3. Store API key in a secret in the cattle-system namespace.
 
 4. Create a service monitor similar to the following:
-## Description
-These instruction are for setting up monitoring along with a dashboard that display metrics about norman controllers running on the cluster. The metrics shown are the following:
-__note:__ handler-key means the handler ran for an object with an ID equal to key
-* Total handler-key pair failures
-* Handler-key pair failure frequency
-* Total handler executions
-* Handler execution frequency
-* Controller execution total
-
-
-## Setup
-1. Add `CATTLE_PROMETHEUS_METRICS` with value `true` to rancher's environments variables. This can be done during installation or added to the rancher deployments.
-
-2. Create an API key and copy the value.
-
-3. Store API key in a secret in the cattle-system namespace.
-
-4. Create a service monitor similar to the following:
 ```
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
@@ -63,8 +45,6 @@ spec:
       chart: <this should match the rancher service's chart label's value>
       release: rancher
 ```
-
-
 
 5. Navigate to the local cluster and enable monitoring.
 
