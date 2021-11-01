@@ -52,7 +52,7 @@ spec:
 
 7. Hover of `+` in the sidebar and then select `import`.
 
-8. Copy and paste JSON from here: https://raw.githubusercontent.com/git-ival/rancher2-scaling/master/control-plane/modules/aws-k3s/files/controllers-dashboard.json
+8. Copy and paste JSON from here: https://raw.githubusercontent.com/rancher/rancher2-scaling/master/control-plane/modules/aws-k3s/files/controllers-dashboard.json
 
 9. Navigate to the Rancher Internal Controllers Dashboard. The graphs should start to populate. The top two may not populate right away.
 
