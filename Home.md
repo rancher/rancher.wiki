@@ -26,6 +26,6 @@ Welcome to the Rancher wiki!
 
 [[Understanding How Rancher Configures Helm Charts]]
 
-
+[How to setup prometheus dashboard for controllers](https://github.com/rancher/rancher/wiki/How-to-setup-prometheus-dashboard-for-controllers)
 
 [Running the image export script for airgap locally](https://github.com/rancher/rancher/wiki/Generating-Image-Lists-Locally-for-Airgap-and-More)
