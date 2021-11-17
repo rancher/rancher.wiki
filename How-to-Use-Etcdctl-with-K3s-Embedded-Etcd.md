@@ -37,7 +37,7 @@ peer-transport-security:
   key-file: /var/lib/rancher/k3s/server/tls/etcd/peer-server-client.key
   trusted-ca-file: /var/lib/rancher/k3s/server/tls/etcd/peer-ca.crt
 ```
-Set `--cert=<cert-file value>`, `--key=<key-file value>`, and `--cacert=<trusted-ca-file value>`. Use the `member list` command to confirm confirm access and see all members for the cluster. 
+Set `--cert=<cert-file value>`, `--key=<key-file value>`, and `--cacert=<trusted-ca-file value>`. Use the `member list` command to see all members of the cluster. 
 ```
 etcdctl --endpoints=https://<host IP>:2379 --cert=<cert-file value> --key=<key-file value> --cacert=<trusted-ca-file value> member list
 ```
