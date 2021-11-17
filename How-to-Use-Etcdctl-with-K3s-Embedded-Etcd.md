@@ -37,8 +37,13 @@ peer-transport-security:
   key-file: /var/lib/rancher/k3s/server/tls/etcd/peer-server-client.key
   trusted-ca-file: /var/lib/rancher/k3s/server/tls/etcd/peer-ca.crt
 ```
-
-The `member list` command will display all members for the running embedded etcd cluster. Find other commands using `etcd --help`.
+Set `--cert=<cert-file value>`, `--key=<key-file value>`, and `--cacert=<trusted-ca-file value>'. Use the `member list` command to confirm confirm access and see all members for the cluster. 
 ```
-etcdctl --endpoints=https://<host IP>:2379 member list
+etcdctl --endpoints=https://<host IP>:2379 --cert=<cert-file value>, --key=<key-file value>, and --cacert=<trusted-ca-file value> member list
 ```
+Example:
+```
+$ etcdctl --endpoints=https://localhost:2379 --cert="/var/lib/rancher/k3s/server/tls/etcd/server-client.crt" --key="/var/lib/rancher/k3s/server/tls/etcd/server-client.key" --cacert="/var/lib/rancher/k3s/server/tls/etcd/server-ca.crt" member list
+b8e14bda2255bc24, started, local-node-59cc8dcd, https://172.17.0.2:2380, https://172.17.0.2:2379, false
+```
+--cert=<cert-file value>`, `--key=<key-file value>`, and `--cacert=<trusted-ca-file value>
