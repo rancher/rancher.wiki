@@ -10,7 +10,7 @@ sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged ran
 ```
 docker exec -it <Node IP> /bin/sh
 ```
-3. Access embedded etcd on default port 2379. The `member list` command will show all members for the running embedded etcd cluster. Find other commands using `etcd --help`.
+3. Access embedded etcd on default port 2379. The `member list` command will display all members for the running embedded etcd cluster. Find other commands using `etcd --help`.
 ```
 etcdctl --endpoints=https://<host>:2379 member list
 ```
