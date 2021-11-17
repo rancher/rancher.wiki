@@ -39,11 +39,17 @@ peer-transport-security:
 ```
 Set `--cert=<cert-file value>`, `--key=<key-file value>`, and `--cacert=<trusted-ca-file value>`. Use the `member list` command to see all members of the cluster. 
 ```
-etcdctl --endpoints=https://<host IP>:2379 --cert=<cert-file value> --key=<key-file value> --cacert=<trusted-ca-file value> member list
+etcdctl --endpoints=https://<host IP>:2379 \
+        --cert=<cert-file value> \
+        --key=<key-file value> \
+        --cacert=<trusted-ca-file value> member list
 ```
 Example:
 ```
-$ etcdctl --endpoints=https://localhost:2379 --cert="/var/lib/rancher/k3s/server/tls/etcd/server-client.crt" --key="/var/lib/rancher/k3s/server/tls/etcd/server-client.key" --cacert="/var/lib/rancher/k3s/server/tls/etcd/server-ca.crt" member list
+$ etcdctl --endpoints=https://localhost:2379 \
+          --cert="/var/lib/rancher/k3s/server/tls/etcd/server-client.crt" \
+          --key="/var/lib/rancher/k3s/server/tls/etcd/server-client.key" \
+          --cacert="/var/lib/rancher/k3s/server/tls/etcd/server-ca.crt" member list
 
 b8e14bda2255bc24, started, local-node-59cc8dcd, https://172.17.0.2:2380, https://172.17.0.2:2379, false
 ```
