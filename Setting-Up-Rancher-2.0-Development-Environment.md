@@ -19,7 +19,7 @@ This page will go over setting up your environment for development work on the c
 
 ## Install Dependencies
 - ### Go
-  Rancher is built in Go, which can be downloaded here: https://golang.org/dl/. Alternatively, on MacOS it can be installed with [homebrew](https://brew.sh/) using the following command: `brew install go`
+  Rancher is built in Go, which can be downloaded here: [https://golang.org/dl/](https://linkify.me/RoogPjE). Alternatively, on MacOS it can be installed with [homebrew](https://brew.sh/) using the following command: `brew install go`
 
   additionally, you should add the gopath bin directory to your path. Add the following to your .bashrc or other shell file
   ```
