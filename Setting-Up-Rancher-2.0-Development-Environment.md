@@ -26,7 +26,7 @@ This page will go over setting up your environment for development work on the c
   export PATH=${GOPATH//://bin:}/bin:$PATH
   ```
 - ### Kubernetes
-  The local Rancher instance will be hosted in an installation of Kubernetes. Typically this will be done with a local cluster, but you can also launch one in the cloud and simply point your Kubeconfig there. A local cluster can be setup in a variety of ways: https://kubernetes.io/docs/setup/#learning-environment. The easiest 2 ways on a Mac are Docker-for-Mac and k3d:
+  The local Rancher instance will be hosted in an installation of Kubernetes. Typically this will be done with a local cluster, but you can also launch one in the cloud and simply point your Kubeconfig there. A local cluster can be setup in a variety of ways: [https://kubernetes.io/docs/setup/#learning-environment](https://linkify.me/xvnJBYn). The easiest 2 ways on a Mac are Docker-for-Mac and k3d:
   - [k3d](https://github.com/rancher/k3d)
     - The big advantage of k3d, besides the speed of k3s, is that you can create a multi-cluster setup locally. The downside is that you won't have the full K8's feature set, see the [k3s repo](https://github.com/rancher/k3s) for more info on that. The readme has install instructions, note that you'll have to point Rancher at the custom kube config since it lives in a non-standard location. 
   - [Docker for Mac](https://docs.docker.com/install/#supported-platforms)
@@ -63,7 +63,7 @@ tunnels:
 You can also create an alias for rapid development with ngrok and rancher defaults: `alias ngrok-rancher="ngrok http https://localhost:8443"`
 
 - ### Helm v2 and Tiller (Rancher <=2.4)
-  Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
+  Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://linkify.me/nOavx2A) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
 
 
@@ -170,7 +170,7 @@ Once changes to `rancher/types` have been committed, you must upgrade types in t
 
 ## Install Dependencies
 - ### Install rancher-helm
-  - Clone https://github.com/rancher/helm into $GOPATH/src/k8s.io. __You must be in the k8s path!__
+  - Clone [https://github.com/rancher/helm](https://linkify.me/dJbFRPj) into $GOPATH/src/k8s.io. __You must be in the k8s path!__
   - Change to rancher-2.14 branch (this might change in future, check repo)
   - Run `GO111MODULE="off" make bootstrap build`
   - Rename bin/tiller & bin/helm to bin/rancher-tiller & bin/rancher-helm
