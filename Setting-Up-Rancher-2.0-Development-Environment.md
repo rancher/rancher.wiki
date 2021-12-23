@@ -31,6 +31,10 @@ This page will go over setting up your environment for development work on the c
     - The big advantage of k3d, besides the speed of k3s, is that you can create a multi-cluster setup locally. The downside is that you won't have the full K8's feature set, see the [k3s repo](https://github.com/rancher/k3s) for more info on that. The readme has install instructions, note that you'll have to point Rancher at the custom kube config since it lives in a non-standard location. 
   - [Docker for Mac](https://docs.docker.com/install/#supported-platforms)
     - Once Docker is installed, open the settings, switch to the kubernetes tab, and make sure kubernetes is enabled (and that actual kubernetes is selected, rather than swarm). ![](https://i.imgur.com/RfmuSj7.png)
+  - [Rancher Dekstop](https://rancherdesktop.io/)
+    - Once rancher desktop is installed, go to the "Kubernetes Settings" tab. Select "dockerd (moby)" as the option for the container engine. You can use containerd instead, but you will need to install different/additional tools and [will face some limitations](https://github.com/containerd/nerdctl#unimplemented-docker-commands)
+    - After installing the container engine, go to "Supporting Utilities". At minimum, install docker and kim (if you chose containerd in the previous step, install nerdctl instead of docker). You can install helm/kubectl here as well, but you can also use an existing install or another method (such as homebrew) to provide these tools.
+    - Due to Rancher desktop's integration with k3s/traefik, you may experience difficulty with running rancher (and other images) using port 80/443. You can get around this by using a different port on your host (for example `sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher` becomes `docker run -d --restart=unless-stopped -p 8080:80 -p 8081:443 --privileged rancher/rancher`, and will allow you to view the rancher UI at https://localhost:8081). 
 
 - ### IDE
   Most of us at Rancher labs use GoLand, and the rest of this document will be written assuming you are as well, but there are several options
