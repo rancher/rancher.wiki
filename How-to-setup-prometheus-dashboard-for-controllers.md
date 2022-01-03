@@ -15,7 +15,9 @@ __note:__ handler-key means the handler ran for an object with an ID equal to ke
 
 3. Store API key in a secret in the cattle-system namespace.
 
-4. Create a service monitor similar to the following:
+4. Navigate to the local cluster and install monitoring.
+
+5. Create a service monitor similar to the following:
 ```
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
@@ -45,8 +47,6 @@ spec:
       chart: <this should match the rancher service's chart label's value>
       release: rancher
 ```
-
-5. Navigate to the local cluster and enable monitoring.
 
 6. Go to prometheus and login. Default login credentials can be found here: https://rancher.com/docs/rancher/v2.5/en/monitoring-alerting/guides/customize-grafana/
 
