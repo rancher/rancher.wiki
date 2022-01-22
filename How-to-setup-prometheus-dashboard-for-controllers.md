@@ -47,7 +47,34 @@ spec:
       chart: <this should match the rancher service's chart label's value>
       release: rancher
 ```
-
+or once service account support has been added the following can be used:
+```
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app: rancher
+    release: rancher
+  name: rancher
+  namespace: cattle-system
+spec:
+  endpoints:
+  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    port: http
+    tlsConfig:
+      caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+      insecureSkipVerify: true
+      serverName: rancher
+  jobLabel: rancher
+  namespaceSelector:
+    matchNames:
+    - cattle-system
+  selector:
+    matchLabels:
+      app: rancher
+      chart: <this should match the rancher service's chart label's value>
+      release: rancher
+```
 6. Go to prometheus and login. Default login credentials can be found here: https://rancher.com/docs/rancher/v2.5/en/monitoring-alerting/guides/customize-grafana/
 
 7. Hover of `+` in the sidebar and then select `import`.
