@@ -25,7 +25,7 @@ Once a CRD has been added, objects of the CRD can be interacted with via kubectl
 
 I made a CRD called DownloadURL. If a DownloadURL is created I want rancher to try to download from that URL.
 
-This is done using a Controller. Every CRD has a controller which can add logic that will be executed whenever a CRD is has been created, removed, etc..
+This is done using a Controller. Every CRD has a controller which can add logic that will be executed whenever a CRD has been created, removed, etc..
 
 Kubernetes CRD Doc:
 * [Read more about CRDS](https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/)
