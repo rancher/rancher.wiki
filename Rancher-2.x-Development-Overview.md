@@ -108,7 +108,7 @@ If you want to change the output for a schema in the API, you would probably wan
 
 ### Action Handlers
 
-Action handlers are user when the API needs to be capable of an action that is not: create, update, delete, get, watch. An example would be the 'rollback' or 'upgrade' actions for Apps.
+Action handlers are used when the API needs to be capable of an action that is not: create, update, delete, get, watch. An example would be the 'rollback' or 'upgrade' actions for Apps.
 
 
 ### Stores
