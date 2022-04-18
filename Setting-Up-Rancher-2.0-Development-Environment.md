@@ -26,11 +26,9 @@ This page will go over setting up your environment for development work on the c
   export PATH=${GOPATH//://bin:}/bin:$PATH
   ```
 - ### Kubernetes
-  The local Rancher instance will be hosted in an installation of Kubernetes. Typically this will be done with a local cluster, but you can also launch one in the cloud and simply point your Kubeconfig there. A local cluster can be setup in a variety of ways: [https://kubernetes.io/docs/setup/#learning-environment](https://linkify.me/xvnJBYn). The easiest 2 ways on a Mac are Docker-for-Mac and k3d:
+  The local Rancher instance will be hosted in an installation of Kubernetes. Typically this will be done with a local cluster, but you can also launch one in the cloud and simply point your Kubeconfig there. A local cluster can be setup in a variety of ways, but typically we use:
   - [k3d](https://github.com/rancher/k3d)
     - The big advantage of k3d, besides the speed of k3s, is that you can create a multi-cluster setup locally. The downside is that you won't have the full K8's feature set, see the [k3s repo](https://github.com/rancher/k3s) for more info on that. The readme has install instructions, note that you'll have to point Rancher at the custom kube config since it lives in a non-standard location. 
-  - [Docker for Mac](https://docs.docker.com/install/#supported-platforms)
-    - Once Docker is installed, open the settings, switch to the kubernetes tab, and make sure kubernetes is enabled (and that actual kubernetes is selected, rather than swarm). ![](https://i.imgur.com/RfmuSj7.png)
   - [Rancher Desktop](https://rancherdesktop.io/)
     - To install rancher desktop, go to the [github releases for the project](https://github.com/rancher-sandbox/rancher-desktop/releases). Under "Assets", click the architecture for your target system. When installing, select "dockerd (moby)"as the container engine. You can use containerd instead, but you will need to install different/additional tools and [will face some limitations](https://github.com/containerd/nerdctl#unimplemented-docker-commands). 
     - After installing the container engine, run rancher desktop. Click the Rancher Desktop icon in the toolbar and click "Preferences". Go to "Supporting Utilities". At minimum, install docker and kim (if you chose containerd in the previous step, install nerdctl instead of docker). You can install helm/kubectl here as well, but you can also use an existing install or another method (such as homebrew) to provide these tools.
