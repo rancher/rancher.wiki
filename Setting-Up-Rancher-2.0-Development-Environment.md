@@ -40,10 +40,7 @@ This page will go over setting up your environment for development work on the c
   - [vim + vim-go](https://github.com/fatih/vim-go)
   - [VS Code + vscode-go](https://github.com/Microsoft/vscode-go)
   - [Atom + go-plus](https://atom.io/packages/go-plus)
-- ### Trash
-  *As of Rancher 2.3 we are moving away from Trash and towards go modules. If a repo you are working on has a go.mod file, use that workflow instead.* 
 
-  Trash is a dependency management tool written by Rancher for use with rancher. You'll only need this if you're making changes to other rancher packages that rancher/rancher lists as dependencies. It is available for download here: https://github.com/rancher/trash/releases. Note that sometimes, you may have to run it twice, if for example, you get lots of unexpected changes after the first pass.
 - ### ngrok
   ngrok allows you to forward an external url to your local webservers. It is available here: https://ngrok.com. On MacOS it can be installed via homebrew with the command `brew install --cask ngrok`. ngrok removes some of the difficulty of container networking. If you do not use ngrok, you will need to ensure you set up container port forwarding in order to be able to use kubectl to manange clusters underneath rancher (like the local dev cluster). Make sure to _create an account_ in order to have the full functionality. 
 The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. If not using a paid version of ngrok with domain reservation drop the hostname field and ngrok will randomly generate one. 
@@ -66,7 +63,6 @@ You can also create an alias for rapid development with ngrok and rancher defaul
 
 - ### Helm v2 and Tiller (Rancher <=2.4)
   Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://linkify.me/nOavx2A) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
-
 
 
 ## Clone repo and set up project structure
