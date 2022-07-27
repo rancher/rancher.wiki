@@ -1,3 +1,5 @@
+This article is for Rancher v2.5. In Rancher v2.6 one just needs to set CATTLE_PROMETHEUS_METRICS to "true" and then find the "Performance Debugging" dashboard in grafana. The original "Rancher Internal State (Controllers)" dashboard has been removed but the new dashboard should have comparable functionality.
+
 ## Description
 These instruction are for setting up monitoring along with a dashboard that display metrics about norman controllers running on the cluster. The metrics shown are the following:
 __note:__ handler-key means the handler ran for an object with an ID equal to key
