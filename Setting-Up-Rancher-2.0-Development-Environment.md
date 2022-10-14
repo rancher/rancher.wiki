@@ -19,7 +19,7 @@ This page will go over setting up your environment for development work on the c
 
 ## Install Dependencies
 - ### Go
-  Rancher is built in Go, which can be downloaded here: [https://golang.org/dl/](https://linkify.me/RoogPjE). Alternatively, on MacOS it can be installed with [homebrew](https://brew.sh/) using the following command: `brew install go`
+  Rancher is built in Go, which can be downloaded here: [https://golang.org/dl/](https://golang.org/dl/). Alternatively, on MacOS it can be installed with [homebrew](https://brew.sh/) using the following command: `brew install go`
 
   additionally, you should add the gopath bin directory to your path. Add the following to your .bashrc or other shell file
   ```
@@ -62,7 +62,7 @@ tunnels:
 You can also create an alias for rapid development with ngrok and rancher defaults: `alias ngrok-rancher="ngrok http https://localhost:8443"`
 
 - ### Helm v2 and Tiller (Rancher <=2.4)
-  Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://linkify.me/nOavx2A) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
+  Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
 
 ## Clone repo and set up project structure
