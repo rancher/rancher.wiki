@@ -168,7 +168,7 @@ Once changes to `rancher/types` have been committed, you must upgrade types in t
 
 ## Install Dependencies
 - ### Install rancher-helm
-  - Clone [https://github.com/rancher/helm](https://linkify.me/dJbFRPj) into $GOPATH/src/k8s.io. __You must be in the k8s path!__
+  - Clone [https://github.com/rancher/helm](https://github.com/rancher/helm) into $GOPATH/src/k8s.io. __You must be in the k8s path!__
   - Change to rancher-2.14 branch (this might change in future, check repo)
   - Run `GO111MODULE="off" make bootstrap build`
   - Rename bin/tiller & bin/helm to bin/rancher-tiller & bin/rancher-helm
