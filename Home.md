@@ -14,6 +14,8 @@ Welcome to the Rancher wiki!
 
 [[Rancher Development Best Practices]]
 
+[[Tips for Writing Rancher handlers]]
+
 [API spec](https://github.com/rancherio/api-spec)
 
 [Adding new CRDs and custom controllers](https://github.com/rancher/rancher/wiki/Rancher-2.0---Adding-new-CRDs-and-custom-controllers)
