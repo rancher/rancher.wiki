@@ -3,14 +3,14 @@
 1. [Overview][#overview]
 2. [Goal of this Document](#goal-of-this-document)
 3. [Basic Overhead Information](#basic-overhead-information)
-    i. [The Different Rancher Contexts](#the-different-rancher-contexts)
-    ii. [How/When Objects are Enqueued](#how/when-objects-are-enqueued)
-    iii. [How Handlers are Executed on Enqueued Objects](#how-handlers-are-executed-on-enqueued-objects)
+   1. The Different Rancher Contexts](#the-different-rancher-contexts)
+   2. [How/When Objects are Enqueued](#how/when-objects-are-enqueued)
+   3. [How Handlers are Executed on Enqueued Objects](#how-handlers-are-executed-on-enqueued-objects)
 4. [Tips](#tips)
-    i. [Modifying Passed in Objects](#modifying-passed-in-objects)
-    ii. [Returns](#returns)
-    iii. [Errors](#errors)
-    iv. [Structure](#structure)
+   1. [Modifying Passed in Objects](#modifying-passed-in-objects)
+   2. [Returns](#returns)
+   3. [Errors](#errors)
+   4. [Structure](#structure)
 
 # Overview
 A bulk of the logic in rancher runs as "controller handlers". These handlers are simple functions that _usually_ accept a string and a pointer to a struct that corresponds to a Kubernetes resource. Handlers are added to controllers. Each controller has a Kubernetes resource type that it manages. When an object of that type is created, updated, or deleted the controller assigned to the corresponding type will run all of its handlers on that object. The handlers are executed consecutively in a deterministic order. 
