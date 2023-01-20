@@ -39,7 +39,8 @@ Objects are enqueued when:
 * The object is created
 * The object is updated
 * the object is removed
-* When the caches re-sync. This happens every 10 hours by default. This period can be changed or disabled by admins.
+* When the caches re-sync. This happens every 10 hours by default. This period can be changed or disabled by admins
+* When a handler manually calls Enqueue function on the object
 
 ## How Handlers Are Executed on Enqueued Objects
 Its important to understand that the passed in object is a pointer that is reused in subsequent handlers. When an object is enqueued, it will run through its controller's handlers. This pointer gets passed from one handler to the next unless a handler returns a non-nil value. If the handler returned a non-nil value then that pointer will be passed to subsequent handlers instead.
