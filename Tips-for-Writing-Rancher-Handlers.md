@@ -96,3 +96,32 @@ If this handler encountered an error when updating the object with the client it
 
 Alternative:
 To fix this issue the handler could contain logic for first checking with the third party service if the cluster already exists. The annotation still serves a purpose- if it has been written an API request is saved.
+
+```
+syncHandler(key, obj) {
+    if obj has the annotation "createdcluster"{
+        return nil, nil // exit 1
+    }
+
+    err := third-party-service.getClusterInCloud(obj.name)
+    if err != nil {
+        if !isNotFoundError(err) {
+            return nil, err // exit 2
+        }
+
+        err := third-party-service.createClusterInCloud(obj.name)
+        if err != nil {
+            return nil, err // exit 3
+        }
+    }
+
+    obj = obj.DeepCopy()
+    write "true" to "createdcluster" key in obj annotations
+    obj, err := objectClient.Update(obj)
+    if err != nil {
+        return nil, err // exit 4
+    }
+
+    return obj, nil //exit 5
+}
+```
