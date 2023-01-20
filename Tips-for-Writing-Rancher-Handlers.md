@@ -25,9 +25,9 @@ This information is geared towards educating the developer just enough on how ra
 ## The Different Rancher Contexts
 There are three contexts often referred to: user, management, and scaled. These contexts, when talking about a controller's handlers, refer to either where they run or which cluster's object's they react to.
 
-Management means the handler watches objects in the "local" cluster and will only run on one rancher pod, the leader.
+Management means the handler watches objects in the "local" cluster and will only run on one rancher pod, the leader. Management handlers are the most commonly written in rancher; this is because most handlers do not benefit from running on each node.
 
-Scaled means the handler watches objects in the "local" cluster and an instance of the handler will run on each rancher pod.
+Scaled means the handler watches objects in the "local" cluster and an instance of the handler will run on each rancher pod. Scaled handlers are the most infrequently written in rancher. These are usually for logic related to a node's infrastructure or memory since they relate to each node individually.
 
 User means the handler watches objects in a given downstream cluster and one instance of this will run. A subset of these handlers are executed in the downstream cluster in the agent. The remainder of the handlers are executed in the "local" cluster. The handlers that run in a downstream cluster's agent can be found in the `pkg/controllers/managementagent/` path. This may be confusing since the path contains `management`. That is because it is the `user` context relative to rancher, but to the cluster it is running in it would be the management context.
 
