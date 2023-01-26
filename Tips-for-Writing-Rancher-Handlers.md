@@ -36,11 +36,14 @@ The word `Enqueue` will reference when an object is added to its respective cont
 
 Objects are enqueued when:
 * Rancher starts- all objects are enqueued when rancher starts
+* When a handler returns an error while acting on the object
 * The object is created
 * The object is updated
 * the object is removed
 * When the caches re-sync. This happens every 10 hours by default. This period can be changed or disabled by admins
 * When a handler manually calls the controller's Enqueue function on the object
+
+Returning errors is the most common way that a developer's logic will cause objects to enqueue.
 
 ## How Handlers Are Executed on Enqueued Objects
 Its important to understand that the passed in object is a pointer that is reused in subsequent handlers. When an object is enqueued, it will run through its controller's handlers. This pointer gets passed from one handler to the next unless a handler returns a non-nil value. If the handler returned a non-nil value then that pointer will be passed to subsequent handlers instead.
