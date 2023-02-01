@@ -159,6 +159,7 @@ In many cases there will be two different controllers dealing with the same reso
 * [a management controller](https://github.com/rancher/rancher/blob/master/pkg/controllers/management/auth/prtb_handler.go) which handles any global changes, like sending cluster-scoped RBAC privileges to downstream clusters
 * [a user controller](https://github.com/rancher/rancher/blob/master/pkg/controllers/user/rbac/prtb_handler.go) which handles any operations in the downstream clusters, like updating a local clusterRole to match any roleTemplate changes
 
+
 ## Number of controllers running in an HA setup
 
 In an HA setup with multiple management servers we will run:
@@ -166,6 +167,11 @@ In an HA setup with multiple management servers we will run:
 * One set of [management-controllers using the management context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L224-L237) on currently elected leader of management servers
 * One set of [controllers using the scaled context](https://github.com/rancher/rancher/blob/4a3ddcfb68f926f0c1ea6ac29d5d763d89ca2a35/app/app.go#L176) on every management server
 * One set of [user-controllers for each downstream cluster](https://github.com/rancher/rancher/blob/79a740b1e6010a4376a781ec96b5a5b5174b4bbb/pkg/clustermanager/manager.go#L184-L194). One management server is selected as the owner of a given downstream cluster through peer syncing.
+
+## Controllers
+
+What not to do when writing controllers: https://github.com/rancher/rancher/wiki/Tips-for-Writing-Rancher-Handlers
+
 
 # Writing Tests
 
