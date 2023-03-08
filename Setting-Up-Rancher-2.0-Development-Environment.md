@@ -498,6 +498,8 @@ For airgap, generating image lists, etc., check out [the specific page on the su
 `panic: creating CRD store customresourcedefinitions.apiextensions.k8s.io is forbidden: User "system:anonymous" cannot list customresourcedefinitions.apiextensions.k8s.io at the cluster scope`
 Check your kubectl context
 
+`Firefox can’t establish a connection to the server at wss://$YOUR_NAME_HERE/v3/subscribe?sockId=1`.
+[Firefox has a bug with self-signed certificates on Web Sockets](https://bugzilla.mozilla.org/show_bug.cgi?id=594502) as of March 2023.
 
 # Next Steps
 
