@@ -114,7 +114,7 @@ As discussed above, we primarily use GoLand for development. There are a few thi
   Click the `Run` menu option and select `Edit Configurations`. Click the + to add a template and select `Go Build`
   - In files select the main.go file
   - add environment variable `KUBECONFIG` set to `{homedirectory}/.kube/config` (on mac `/Users/<username>/.kube/config`)
-  - change go tool arguments to `-i -gcflags="-N -l"`
+  - change go tool arguments to `-gcflags="-N -l"`
   - change program arguments to `--add-local=true`
   - add env variable `CATTLE_DEV_MODE` set to `30` (avoids losing cattle election in local dev env)
   - add env variable `CATTLE_SYSTEM_CHART_DEFAULT_BRANCH` set to the dev branch that you are using system charts from. e.g. in Rancher 2.5, it would be `dev-v2.5`, in Rancher 2.6 it would be `dev-v2.6`.
