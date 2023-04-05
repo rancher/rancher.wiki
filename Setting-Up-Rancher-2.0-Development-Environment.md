@@ -2,6 +2,8 @@
 
 [Set up GoLand](#set-up-goland)
 
+[Set up VSCode](#set-up-vscode)
+
 [Setting up and running the Tests](#setting-up-and-running-the-tests)
 
 [Helpful Scripts](#helpful-scripts)
@@ -35,10 +37,10 @@ This page will go over setting up your environment for development work on the c
     - Due to Rancher desktop's integration with k3s/traefik, you may experience difficulty with running rancher (and other images) using port 80/443. You can get around this by using a different port on your host (for example `sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher` becomes `docker run -d --restart=unless-stopped -p 8080:80 -p 8443:443 --privileged rancher/rancher`, and will allow you to view the rancher UI at https://localhost:8443).
 
 - ### IDE
-  Most of us at Rancher labs use GoLand, and the rest of this document will be written assuming you are as well, but there are several options
+  Most of us at Rancher use GoLand or VSCode, and the rest of this document will be written assuming you are as well, but there are several options
   - [GoLand](https://www.jetbrains.com/go/)
   - [vim + vim-go](https://github.com/fatih/vim-go)
-  - [VS Code + vscode-go](https://github.com/Microsoft/vscode-go)
+  - [VSCode](https://github.com/microsoft/vscode)
   - [Atom + go-plus](https://atom.io/packages/go-plus)
 
 - ### ngrok
@@ -65,30 +67,10 @@ You can also create an alias for rapid development with ngrok and rancher defaul
   Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
 
-## Clone repo and set up project structure
-There are many ways you can set up your gopath and folder structure, but the cleanest way for rancher is as follows (also included are the [rancher/types](https://github.com/rancher/types) project and [rancher/norman](https://github.com/rancher/norman) projects, for example purposes)
-```
-RANCHER_DEV_ROOT_DIR
-  - rancher
-    - src
-      - github.com
-        - rancher
-          - rancher (actual repo)
-  - types
-    - src
-      - github.com
-        - rancher
-          - types (actual repo)
-  - norman
-    - src
-      - github.com
-        - rancher
-          - norman (actual repo)
-```
-This assumes all of your rancher projects are stored in one single parent rancher directory (referenced as RANCHER_DEV_ROOT_DIR, but the name is unimportant). Notice that these directories (below the src directories) mirror the structure within rancher/rancher's vendor directory.
-
-To start, you will likely need at minimum [rancher/rancher](https://github.com/rancher/rancher) and [rancher/types](https://github.com/rancher/types) cloned.
-However, as of Rancher 2.5, you will likely only need at minimum [rancher/rancher](https://github.com/rancher/rancher).
+## Clone repo and set up project structure.
+To start, you will likely only need to clone the [rancher/rancher](https://github.com/rancher/rancher) repository
+You should create your own fork of rancher/rancher and then clone the repository to your local machine.
+`git clone https://github.com/<my_github>/<rancher_fork_name>.git`
 
 - ### Setting up remotes
 In order to avoid accidentally creating a branch in the rancher/rancher repo please set your remote accordingly with your fork. 
@@ -104,7 +86,7 @@ To get the most up-to-date version run:
  `git fetch upstream`
 
 ## Set up GoLand
-As discussed above, we primarily use GoLand for development. There are a few things to do here
+If you would like to use GoLand there are a few things to do here.
 
 ### Set go mod or GOPATH
 * If using a version of rancher on go mod, in `preferences -> Go -> Go Modules` select "Enable Go Modules" and also "Vendoring mode". 
@@ -130,8 +112,113 @@ As discussed above, we primarily use GoLand for development. There are a few thi
 ![](https://i.imgur.com/1lzSadD.png)
 
 
-## Run!
+### Run
 Start the build in GoLand. The service will be available at http://localhost:8080. Ignore the scary cert warning (or use ngrok as a way around.
+
+## Set up VSCode 
+The VSCode setup is painless to get started [download VSCode](https://code.visualstudio.com/Download) and run `code <path_to_rancher_clone>`
+
+### Download extensions. 
+To get started, you only need the [GO](https://marketplace.visualstudio.com/items?itemName=golang.go) extension, but here is a list of some other extensions you might find useful in the future.
+- [Kubernetes](https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools)
+- [TerraForm](https://marketplace.visualstudio.com/items?itemName=HashiCorp.terraform)
+- [Go Template Support](https://marketplace.visualstudio.com/items?itemName=jinliming2.vscode-go-template)
+
+### Create LaunchFile
+[Create a launch.json](https://code.visualstudio.com/docs/editor/debugging#_launch-configurations) file to hold your debug configuration.
+Inside your launch.json file add the following content.
+``` json
+{
+    "name": "Run Rancher",
+    "type": "go",
+    "request": "launch",
+    "mode": "debug",
+    "program": "main.go",
+    "env": {
+            // Enter the path of kubeconfig of a running cluster or delete the line to use the default KUBECONFIG.
+        "KUBECONFIG": "<KUBE_CONFIG_PATH>",
+        "CATTLE_DEV_MODE": "30",
+        "CATTLE_SYSTEM_CHART_DEFAULT_BRANCH": "release-v2.7",
+        "CATTLE_BOOTSTRAP_PASSWORD": "<admin_password>",
+    },
+    "output": "rancher_debug",
+    "args": [
+        "--trace=false",
+        "--add-local=true",
+        "--no-cacerts"
+    ]
+},
+```
+
+### Run
+And That's it just hit the select the debug tab and run Rancher.
+Rancher will be available at https://localhost:8443. Ignore the cert warning (or use ngrok as a way around)
+
+### (Optional) Add k3d "preLaunchTask"
+We can duplicate our `launch.json` configuration and add a `preLaunchTask` to one of them, which allows us to have the option of running Rancher on a pre-existing cluster or a fresh cluster while debugging.
+
+First, [create a new task.json](https://code.visualstudio.com/docs/editor/tasks#_custom-tasks) file if one does not already exist.
+To do this we can open the quick menu with `CMD-SHFT-P || CTRL-SHFT-P` type and select `Configure Task` then select `Create tasks.json file from template entry` then select `Other`. 
+Replace the example task with the following task and save the file.
+
+``` json
+{
+    "label": "k3d-reset",
+    "type": "shell",
+    "command": "KUBECONFIG=${userHome}/vscode-kubeconfig.yaml k3d cluster delete vscode-cluster;KUBECONFIG=${userHome}/vscode-kubeconfig.yaml k3d cluster create vscode-cluster",
+    "problemMatcher": [],
+    "group": {
+        "kind": "build",
+        "isDefault": true
+    }
+},
+```
+Open your launch.json `CMD-p || CTRL-p` and type launch.json.
+Update the replace the `Run Rancher` target with the following json.
+This will give you two debug options `Run Rancher`, which will run Rancher on a fresh cluster. and `Only Run Rancher`, which will run Rancher but not reset your cluster.
+``` json
+{
+    "name": "Run Rancher",
+    "type": "go",
+    "request": "launch",
+    "mode": "debug",
+    "program": "main.go",
+    "env": {
+        "KUBECONFIG": "${userHome}/vscode-kubeconfig.yaml",
+        "CATTLE_DEV_MODE": "30",
+        "CATTLE_SYSTEM_CHART_DEFAULT_BRANCH": "release-v2.7",
+        "CATTLE_BOOTSTRAP_PASSWORD": "<admin_password>",
+    },
+    "output": "rancher_debug",
+    "args": [
+        "--trace=false",
+        "--add-local=true",
+        "--no-cacerts"
+    ],
+    "preLaunchTask": "k3d-reset"
+},
+{
+    "name": "Only Run Rancher",
+    "type": "go",
+    "request": "launch",
+    "mode": "debug",
+    "program": "main.go",
+    "env": {
+        "KUBECONFIG": "${userHome}/vscode-kubeconfig.yaml",
+        "CATTLE_DEV_MODE": "30",
+        "CATTLE_SYSTEM_CHART_DEFAULT_BRANCH": "release-v2.7",
+        "CATTLE_BOOTSTRAP_PASSWORD": "<admin_password>",
+    },
+    "output": "rancher_debug",
+    "args": [
+        "--trace=false",
+        "--add-local=true",
+        "--no-cacerts"
+    ]
+},
+```
+
+
 
 ### Changing to rancher-machine
 When you are adding a new cluster, you might not see all of the drivers (for e.g. Digital Ocean). To see all the drivers to create a cluster on different cloud providers, switch to rancher-machine by following instructions on this [page](https://github.com/rancher/rancher/wiki/Developing-Docker-Machine#running-docker-machine-on-rancher-locally). Ensure `rancher-machine --version` doesn't fail (returns something like `rancher-machine version dev, build HEAD`).
@@ -151,19 +238,7 @@ git secrets --register-aws
 ### ngrok
 If you are running through ngrok, make sure to go to the settings tab and change the `server-url` field to match your ngrok https forwarding address
 
-## Working in the `rancher/types` repo
-In both your terminal and in goland, you'll want to set your GOPATH env var to one step above the src folder, as you did with the `rancher/rancher` repo above
 
-To get started, run `make`.
-
-After making any code changes, run `go generate`, and then rerun the linking process described below.
-
-### Linking the project
-  In your `rancher/rancher` dir (`RANCHER_DEV_ROOT_DIR/rancher/src/github.com/rancher/rancher`), remove everything under the `vendor/github.com/rancher/types` directory (but not the directory itself), and symlink everything within `RANCHER_DEV_ROOT_DIR/types/src/github.com/rancher/types` in. There is a script in the section below to help with this.
-
-#### Note: This linking process is the same for other subprojects, e.g. `rancher/norman`
-
-Once changes to `rancher/types` have been committed, you must upgrade types in the go.mod file in the root of `rancher/rancher`.
 
 # Setting up and running the Tests
 
