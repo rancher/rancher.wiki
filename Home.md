@@ -31,3 +31,5 @@ Welcome to the Rancher wiki!
 [Running the image export script for airgap locally](https://github.com/rancher/rancher/wiki/Generating-Image-Lists-Locally-for-Airgap-and-More)
 
 [How to Use Etcdctl with K3s Embedded Etcd](https://github.com/rancher/rancher/wiki/How-to-Use-Etcdctl-with-K3s-Embedded-Etcd)
+
+[Rancher API Extensions](https://github.com/rancher/rancher/wiki/Rancher-API-Extensions)
