@@ -60,9 +60,11 @@ endpoint and having the full list returned in one response.
 Project Resources API
 ---------------------
 
-The API endpoint in Kubernetes follows the [namespace-scoped
-endpoint](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-uris)
-pattern, where the Project ID is treated as a kind of parent namespace:
+The project resources API endpoint supports both cluster-scoped and
+namespace-scoped [URI
+formats](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-uris).
+To list resources by a single project, you can use the namespace-scoped format,
+where the Project ID is treated as a kind of parent namespace:
 
 ```
 GET /apis/resources.project.cattle.io/namespaces/<project ID>/<resource group and name>
@@ -74,10 +76,37 @@ In the steve API, this translates to
 GET /v1/resources.project.cattle.io.<resource group and name>/<project ID>
 ```
 
+Or to list resources filtered by one or more projects or namespaces, use the
+cluster-scoped format with a fieldSelector query using the
+`projectsornamespaces` key. In k8s:
+
+```
+GET /apis/resources.project.cattle.io/<resource group and name>?fieldSelector=projectsornamespaces=p-abcde,ns1,ns2
+```
+
+In steve:
+
+```
+GET /v1/resources.project.cattle.io.<resource group and name>?fieldSelector=projectsornamespaces=p-abcde,ns1,ns2
+```
+
+The selector supports negation:
+
+```
+GET /apis/resources.project.cattle.io/<resource group and name>?fieldSelector=projectsornamespaces!=p-vwxyz
+```
+
+```
+GET /v1/resources.project.cattle.io.<resource group and name>?fieldSelector=projectsornamespaces!=p-vwxyz
+```
+
+### Examples
+
 The API can be interacted with through kubectl:
 
 ```
-kubectl get --raw /apis/resources.project.cattle.io/namespaces/p-abcde/pods
+kubectl get --raw /apis/resources.project.cattle.io/namespaces/p-abcde/pods # if you only have access to project p-abcde, use that namespaced endpoint
+kubectl get --raw /apis/resources.project.cattle.io/pods?fieldSelector=projectsornamespaces=p-abcde # if you are an admin, filter by a single project
 ```
 
 or through steve:
@@ -85,6 +114,8 @@ or through steve:
 ```
 curl -u $TOKEN https://rancher/v1/resources.project.cattle.io.pods/p-abcde # local
 curl -u $TOKEN https://rancher/k8s/clusters/c-abcde/v1/resources.project.cattle.io.pods/p-abcde # downstream named c-abcde
+curl -u $TOKEN https://rancher/v1/resources.project.cattle.io.pods?fieldSelector=projectsornamespaces=p-abcde # any user can use this format in steve. If the user does not have access to project p-abcde the response will be empty.
+curl -u $TOKEN https://rancher/v1/resources.project.cattle.io.pods?fieldSelector=projectsornamespaces!=p-vwxyz # exclude resources in one project, for example the system project
 ```
 
 Resources that aren't core resources are concatenated with their APIGroup:
