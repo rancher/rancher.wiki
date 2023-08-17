@@ -244,14 +244,14 @@ If you are running through ngrok, make sure to go to the settings tab and change
 
 ## Install Dependencies
 - ### Install rancher-helm
-  - Clone [https://github.com/rancher/helm](https://github.com/rancher/helm) into $GOPATH/src/k8s.io. __You must be in the k8s path!__
+  - Clone [https://github.com/rancher/helm](https://github.com/rancher/helm)
   - Change to rancher-2.14 branch (this might change in future, check repo)
   - Run `GO111MODULE="off" make bootstrap build`
   - Rename bin/tiller & bin/helm to bin/rancher-tiller & bin/rancher-helm
   - Copy bin/rancher-tiller & bin/rancher-helm to /usr/local/bin and chmod u+x
   - Alternatively you can run `make build-cross` and use `_dist/darwin-amd64/rancher-tiller`
 - ### Install rancher-machine
-  - Clone https://github.com/rancher/machine into $GOPATH/src/github.com/docker
+  - Clone https://github.com/rancher/machine
   - In cmd/rancher-machine run `go build`
   - Copy rancher-machine to /usr/local/bin
 - ### Install Python 3.7
@@ -336,54 +336,6 @@ function cowhand_deactivate {
 ```
 this deactivates your rancher virtual environment
 
-### link
-```sh
-function cowhand_link {
-  if [ ! -d vendor ]; then
-    echo Run in project root where vendor is
-    return 1
-  fi
-  for i
-  do
-    if echo $i | grep /; then
-        echo "names cant have / in them"
-        return 1
-    fi
-
-    if [ -d vendor/github.com/rancher/$i ]; then
-        rm -rf vendor/github.com/rancher/$i
-    elif [ -e vendor/github.com/rancher/$i ]; then
-        rm vendor/github.com/rancher/$i
-    fi
-    mkdir -p vendor/github.com/rancher/$i
-    (
-        cd vendor/github.com/rancher/$i
-        ln -s ./../../../../../../../../../${i}/src/github.com/rancher/${i}/[^v]* .
-    )
-  done
-}
-```
-This links rancher subprojects into the current rancher project.
-e.g. if you are in your `rancher/rancher` directory, to link in local changes from your `rancher/types` directory, you would run `cowhand_link types`.
-
-Note that this will generate a large git diff, as an entire subtree has been modified.
-
-### unlink
-```sh
-function cowhand_unlink {
-  if [ ! -d vendor ]; then
-    echo Run in project root where vendor is
-    return 1
-  fi
-
-  for i
-  do
-    git checkout -f "vendor/github.com/rancher/$i"
-    git clean -xdff "vendor/github.com/rancher/$i"
-  done
-}
-```
-The opposite of link, to go back to a normal state. For example to unlink local changes `rancher/types` from within your `rancher/rancher` directory, run `cowhand_unlink types`.
 
 ### clone
 ```sh
@@ -433,12 +385,6 @@ function cowhand {
     "deactivate" | "d")
       cowhand_deactivate $@
       ;;
-    "link" | "l")
-      cowhand_link $@
-      ;;
-    "unlink" | "u")
-      cowhand_unlink $@
-      ;;
     "env" | "e")
       cowhand_env_hook $@
       ;;
@@ -457,7 +403,6 @@ function cowhand {
   esac
 }
 ```
-e.g. to run `cowhand_link types` run `cowhand l types`.
 
 ### CD Hook
 
