@@ -37,6 +37,8 @@ The word `Enqueue` will reference when an object is added to its respective cont
 Objects are enqueued:
 * **when the application starts**: all objects are enqueued when Rancher, fleet-controller, fleet-agent or any other Wrangler/Lasso based application starts
 * **when a handler returns an error**: in logs error lines appear ending with the word "requeuing". If the same handler continuously returns errors on the same object/key, retries are rate-limited. By default, the following delays before the next attempt apply:
+
+
 ![from failure 1 to 12: exponential growth in delays (5 ms * 2 ^ failures), from failure 13 to 30: 30s delay, from failure 31 on: 120s delay (2 minutes)](https://github.com/rancher/rancher/assets/250541/aa915604-cd13-412a-9b53-0e2223df27fc)
 
 X axis: number of failures
