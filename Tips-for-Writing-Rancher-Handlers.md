@@ -41,6 +41,7 @@ Objects are enqueued:
 
 ![from failure 1 to 12: exponential growth in delays (5 ms * 2 ^ failures), from failure 13 to 30: 30s delay, from failure 31 on: 120s delay (2 minutes)](https://github.com/rancher/rancher/assets/250541/aa915604-cd13-412a-9b53-0e2223df27fc)
 
+
 X axis: number of failures
 
 Y axis: minimum time waited, in milliseconds, before the next attempt ([details](https://github.com/rancher/lasso/blob/a86ba6c749aa2c40ebd962b99478f268421e4a61/pkg/controller/controller.go#L105-L107))
