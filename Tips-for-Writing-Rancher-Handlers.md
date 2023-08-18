@@ -31,19 +31,34 @@ Scaled means the handler watches objects in the "local" cluster and an instance 
 
 User means the handler watches objects in a given downstream cluster and one instance of this will run. A subset of these handlers are executed in the downstream cluster in the agent. The remainder of the handlers are executed in the "local" cluster. The handlers that run in a downstream cluster's agent can be found in the `pkg/controllers/managementagent/` path. This may be confusing since the path contains `management`. That is because it is the `user` context relative to rancher, but to the cluster it is running in it would be the management context. Most of the remaining user handlers that do NOT run in the agent can be found in the `pkg/controllers/managementuser` path.
 
-## How/When Objects are Enqueued
+## Why Was My Object Enqueued?
 The word `Enqueue` will reference when an object is added to its respective controllers queue. This means the object will be in line to have all of the controller's handlers executed with the object passed in along with its key.
 
-Objects are enqueued when:
-* Rancher starts- all objects are enqueued when rancher starts
-* When a handler returns an error while acting on the object
-* The object is created
-* The object is updated
-* the object is removed
-* When the caches re-sync. This happens every 10 hours by default. This period can be changed or disabled by admins
-* When a handler manually calls the controller's Enqueue function on the object
+Objects are enqueued:
+* **when the application starts**: all objects are enqueued when Rancher, fleet-controller, fleet-agent or any other Wrangler/Lasso based application starts
+* **when a handler returns an error**: in logs error lines appear ending with the word "requeuing". If the same handler continuously returns errors on the same object/key, retries are rate-limited. By default, the following delays before the next attempt apply:
+![from failure 1 to 12: exponential growth in delays (5 ms * 2 ^ failures), from failure 13 to 30: 30s delay, from failure 31 on: 120s delay (2 minutes)](https://github.com/rancher/rancher/assets/250541/aa915604-cd13-412a-9b53-0e2223df27fc)
 
-Returning errors is the most common way that a developer's logic will cause objects to enqueue.
+X axis: number of failures
+
+Y axis: minimum time waited, in milliseconds, before the next attempt ([details](https://github.com/rancher/lasso/blob/a86ba6c749aa2c40ebd962b99478f268421e4a61/pkg/controller/controller.go#L105-L107))
+
+These delays can be overridden programmatically, per kind, via the `SharedCacheFactoryOptions.KindRateLimiter` option passed to `NewSharedCachedFactory` ([example](https://github.com/rancher/fleet/blob/3130f49a543bd837056066f68f14d561e960c9c1/internal/cmd/controller/controllers/controllers.go#L254-L255)).
+
+* **when an object is created**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output ADDED lines when this happens
+* **an object is updated**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output MODIFIED lines when this happens
+* **an object is removed**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output DELETED lines when this happens
+
+* **when the internal Informer caches re-sync**. For all objects, this happens:
+  * [every 10 hours by default](https://github.com/rancher/lasso/blob/a86ba6c749aa2c40ebd962b99478f268421e4a61/pkg/cache/cache.go#L20)
+  * [with a different cadence if the CATTLE_RESYNC_DEFAULT environment variable is set](https://github.com/rancher/lasso/blob/a86ba6c749aa2c40ebd962b99478f268421e4a61/pkg/cache/cache.go#L72-L83)
+  * it can be overridden programmatically per type via the `SharedCacheFactoryOptions.KindResync` option passed to `NewSharedCachedFactory`
+  * it can be overridden programmatically for all types via the `SharedCacheFactoryOptions.SyncOnlyChangedObjects` option passed to `NewSharedCachedFactory` ([example](https://github.com/rancher/fleet/blob/3130f49a543bd837056066f68f14d561e960c9c1/internal/cmd/controller/controllers/controllers.go#L253))
+  * for Rancher only, it can be overridden per context via the `CATTLE_SYNC_ONLY_CHANGED_OBJECTS` variable (eg. `CATTLE_SYNC_ONLY_CHANGED_OBJECTS=mgmt,user,scaled`)
+
+* **when the controller's `Enqueue` or `EnqueueAfter` methods are called**. To track down these, assuming a type called `MyType`, check callers of the generated `MyTypeController.Enqueue` and `MyTypeController.EnqueueAfter` methods
+* **when a resource targeted by Wrangler's `relatedresource.Watch` or `relatedresource.WatchClusterScoped` changes**. Those functions enqueue objects when "related" objects change. Specifically: every time a "related" object is created/updated/removed some other objects (mapped by a `Resolver`) are fed into an `Enqueuer` which is their controller. To track down these cases, assuming a type called `MyType`, check uses of the generated `MyTypeController` interface, especially instances returned the generated `MyTypeController.Controller` method. If any of those controller instances are used as `Enqueuers` (4th parameter) of `relatedresource.Watch`/`relatedresource.WatchClusterScoped` calls, then the corresponding objects will be enqueued when related objects (5th and following parameters) change
+
 
 ## How Handlers Are Executed on Enqueued Objects
 Its important to understand that the passed in object is a pointer that is reused in subsequent handlers. When an object is enqueued, it will run through its controller's handlers. This pointer gets passed from one handler to the next unless a handler returns a non-nil value. If the handler returned a non-nil value then that pointer will be passed to subsequent handlers instead.
