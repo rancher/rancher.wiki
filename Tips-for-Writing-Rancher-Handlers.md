@@ -49,8 +49,8 @@ Y axis: minimum time waited, in milliseconds, before the next attempt ([details]
 These delays can be overridden programmatically, per kind, via the `SharedCacheFactoryOptions.KindRateLimiter` option passed to `NewSharedCachedFactory` ([example](https://github.com/rancher/fleet/blob/3130f49a543bd837056066f68f14d561e960c9c1/internal/cmd/controller/controllers/controllers.go#L254-L255)).
 
 * **when an object is created**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output ADDED lines when this happens
-* **an object is updated**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output MODIFIED lines when this happens
-* **an object is removed**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output DELETED lines when this happens
+* **when an object is updated**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output MODIFIED lines when this happens
+* **when an object is removed**: `kubectl get -A --output-watch-events --watch-only $TYPE_NAME` will output DELETED lines when this happens
 
 * **when the internal Informer caches re-sync**. For all objects, this happens:
   * [every 10 hours by default](https://github.com/rancher/lasso/blob/a86ba6c749aa2c40ebd962b99478f268421e4a61/pkg/cache/cache.go#L20)
