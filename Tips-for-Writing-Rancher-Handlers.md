@@ -32,8 +32,12 @@ Rancher's controller handlers are executed in one of three possible contexts: `M
 `ScaledContext`: handler watches objects in the "local" cluster and an instance of the handler will run on each Rancher pod. Scaled handlers are the most infrequently written in Rancher. These are usually for logic related to a node's infrastructure or memory since they relate to each node individually.
 
 
-## Why Was My Object Enqueued?
-The word `Enqueue` will reference when an object is added to its respective controllers queue. This means the object will be in line to have all of the controller's handlers executed with the object passed in along with its key.
+## Why Was That Handler Called?
+
+### Enqueuing
+The most common reason why a handler method registered to a controller is called is because one object of the controller's managed type has been enqueued.
+
+The word `Enqueue` references when an object is added to its respective controller's work queue. This means the object will be in line to have all of the controller's handlers executed with the object passed in along with its key.
 
 Objects are enqueued:
 * **when the application starts**: all objects are enqueued when Rancher, fleet-controller, fleet-agent or any other Wrangler/Lasso based application starts
@@ -63,6 +67,28 @@ These delays can be overridden programmatically, per kind, via the `SharedCacheF
 * **when the controller's `Enqueue` or `EnqueueAfter` methods are called**. To track down these, assuming a type called `MyType`, check callers of the generated `MyTypeController.Enqueue` and `MyTypeController.EnqueueAfter` methods
 * **when a resource targeted by Wrangler's `relatedresource.Watch` or `relatedresource.WatchClusterScoped` is enqueued**. Those functions enqueue objects when "related" objects change. Specifically: every time a "related" object is created/updated/removed some other objects (mapped by a `Resolver`) are fed into an `Enqueuer` which is their controller. To track down these cases, assuming a type called `MyType`, check uses of the generated `MyTypeController` interface, especially instances returned the generated `MyTypeController.Controller` method. If any of those controller instances are used as `Enqueuers` (4th parameter) of `relatedresource.Watch`/`relatedresource.WatchClusterScoped` calls, then the corresponding objects will be enqueued when related objects (5th and following parameters) change
 * **when a new handler is registered (eg. `sharedController.RegisterHandler` in lasso's `sharedcontroller.go` is called)**. The moment a handler is registered, it will immediately fire once per object it's intended to handle. To track down these cases, one can use a conditional debugger breakpoint on lasso's `EnqueueKey` method.
+
+### Multiple handler registrations
+
+Nothing prevents a handler from being registered to a controller multiple times, and it will thus be called multiple times every time an object is enqueued (for whatever reasons). Similarly, a handler can be registered to multiple different controllers, and get called every time any object observed by any of those controllers is enqueued. Those controllers might even have different contexts!
+
+An example of such an arrangement can be seen in the `nodesyncer` package. Controllers defined there run in the `ManagementContext` or `UserContext`, all in the `rancher` process, in the upstream cluster. 
+
+The `Register` method is called once per downstream cluster (at registration time). Among parameters it receives there are:
+
+ * a Controller observing core Kubernetes Node objects located in the downstream cluster that is being registered
+ * a Controller observing Rancher's v3.Node custom objects, which are all always located in the upstream cluster
+
+Among other thing it registers one handler each:
+
+ * nodeSyncer.sync to the first Controller
+ * nodesSyncer.sync to the second
+
+The first is called once every time any Node on any downstream cluster changes (that is not very surprising). Inside of the function body, it `Enqueue`s a v3.Node, which will in turn trigger the second handler (that is also not particularly surprising).
+
+What might be surprising is that, every time the first handler fires, the second handler will fire N times (once per registered cluster)! That happens because nodesSyncer.sync has been registered N times (once per registered cluster).
+
+https://github.com/rancher/rancher/blob/b27a701ed71cbb0ab2223e0805e3e56876a9a83f/pkg/controllers/managementuser/nodesyncer/nodessyncer.go#L75
 
 ## How Handlers Are Executed on Enqueued Objects
 Its important to understand that the passed in object is a pointer that is reused in subsequent handlers. When an object is enqueued, it will run through its controller's handlers. This pointer gets passed from one handler to the next unless a handler returns a non-nil value. If the handler returned a non-nil value then that pointer will be passed to subsequent handlers instead.
