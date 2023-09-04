@@ -4,7 +4,7 @@
 - [Goal of this Document](#goal-of-this-document)
 - [Basic Overhead Information](#basic-overhead-information)
   - [The Different Rancher Contexts](#the-different-rancher-contexts)
-  - [How/When Objects are Enqueued](#howwhen-objects-are-enqueued)
+  - [Why Was That Handler Called?](#why-was-that-handler-called)
   - [How Handlers Are Executed on Enqueued Objects](#how-handlers-are-executed-on-enqueued-objects)
 - [Tips](#tips)
   - [Modifying Passed in Objects](#modifying-passed-in-objects)
