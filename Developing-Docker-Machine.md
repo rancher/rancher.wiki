@@ -23,7 +23,12 @@ If you are developing rancher-machine and would like rancher to run your version
 Now, rancher should use your version of rancher-machine.
 
 ## Creating a local Docker Image of Rancher Machine: 
-To create a working image of Rancher Machine use `make ci`
+
+Deploying clusters using RKE2/K3S will use a image of Rancher Machine instead of using the binary.
+
+To create a working image of Rancher Machine move to the project and use the command `make ci`. 
+
+On rancher you can configure the Rancher Machine Image by setting the env `CATTLE_MACHINE_PROVISION_IMAGE`. The default pull configuration for that image is `Always`, to use the local Docker Image you should set  `CATTLE_MACHINE_PROVISION_IMAGE_PULL_POLICY` to `IfNotPresent` or `Never`
 
 # Dynamically generated driver schemas
 
