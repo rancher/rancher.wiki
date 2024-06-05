@@ -61,11 +61,8 @@ tunnels:
 
 You can also create an alias for rapid development with ngrok and rancher defaults: `alias ngrok-rancher="ngrok http https://localhost:8443"`
 
-- ### Helm v2 and Tiller (Rancher <=2.4)
-  Consult the ["Install Rancher Helm"](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-2.0-Development-Environment#install-rancher-helm) section in order to set up ```rancher-helm``` and ```rancher-tiller```. Alternatively, you can [download the two binaries](https://github.com/rancher/helm/releases) and move them to your ```PATH``` (usually in ```/usr/local/bin```).
 
-
-## Clone repo and set up project structure.
+## Clone repo and set up project structure
 To start, you will likely only need to clone the [rancher/rancher](https://github.com/rancher/rancher) repository
 You should create your own fork of rancher/rancher and then clone the repository to your local machine.
 `git clone https://github.com/<my_github>/<rancher_fork_name>.git`
@@ -121,6 +118,22 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
 
 ### Run
 Start the build in GoLand. The service will be available at http://localhost:8080. Ignore the scary cert warning (or use ngrok as a way around.
+
+### Work with dependent libraries
+
+If you need to patch any of the libraries Rancher directly depends upon (such as lasso, steve, wrangler, remotedialer...) you can:
+
+- clone the library, checkout the appropriate branch
+- File -> Open... the library directory, choose Attach to add the library to the current project
+- add the following line near the top of `go.mod`:
+
+```
+replace github.com/rancher/lasso => /path/to/your/clone/of/lasso
+```
+
+This will allow you to have any changes in lasso immediately reflected in builds/test runs/debug sessions in the main rancher module.
+
+Remember that line has to be removed (or `git stash`ed away) rather than included in pull requests!
 
 ## Set up VSCode 
 The VSCode setup is painless to get started [download VSCode](https://code.visualstudio.com/Download) and run `code <path_to_rancher_clone>`
