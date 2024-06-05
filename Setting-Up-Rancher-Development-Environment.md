@@ -93,12 +93,13 @@ If you would like to use GoLand there are a few things to do here.
 ### Set up the build target
   Click the `Run` menu option and select `Edit Configurations`. Click the + to add a template and select `Go Build`
   - In files select the main.go file
-  - add environment variable `KUBECONFIG` set to `{homedirectory}/.kube/config` (on mac `/Users/<username>/.kube/config`)
   - change go tool arguments to `-gcflags="-N -l"`
   - change program arguments to `--add-local=true`
-  - add env variable `CATTLE_DEV_MODE` set to `30` (avoids losing cattle election in local dev env)
-  - add env variable `CATTLE_SYSTEM_CHART_DEFAULT_BRANCH` set to the dev branch that you are using system charts from. e.g. in Rancher 2.5, it would be `dev-v2.5`, in Rancher 2.6 it would be `dev-v2.6`.
-  - (optional) add env variable `CATTLE_BOOTSTRAP_PASSWORD` set to `admin` (avoids the need to go back to kubectl to get it)
+  - add environment variables:
+    - `KUBECONFIG` set to `{homedirectory}/.kube/config` (on MacOS `/Users/<username>/.kube/config`)
+    - `CATTLE_DEV_MODE` set to `30` (avoids losing cattle election in local dev env)
+    - `CATTLE_SYSTEM_CHART_DEFAULT_BRANCH` set to `dev-vX.Y` where X is the targeted major and Y is the targeted minor version (eg. `dev-v2.8` or `dev-v2.9`)
+    - `CATTLE_BOOTSTRAP_PASSWORD` set to `adminadminadmin` (avoids the need to go back to kubectl to get it)
 
 ### (Optional) Add k3d to the "Before launch" Section
   Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
