@@ -88,7 +88,15 @@ If you would like to use GoLand there are a few things to do here.
 
 ### Set go mod or GOPATH
 * If using a version of rancher on go mod, in `preferences -> Go -> Go Modules` select "Enable Go Modules" and also "Vendoring mode". 
-* If not using go mod, the GOPATH for a given project should be one step up from the `src` folder. Set this in `preferences -> Go -> GOPATH -> Project GOPATH`. 
+* If not using go mod, the GOPATH for a given project should be one step up from the `src` folder. Set this in `preferences -> Go -> GOPATH -> Project GOPATH`.
+
+### Disable cgo
+
+In Settings -> Go -> Build Tags -> rancher make sure "Cgo support" is set to "Disabled".
+
+![image](https://github.com/rancher/rancher/assets/250541/7bb24754-0a64-42f9-8a6d-b04fdf015256)
+
+This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/issues/66993) and is aligned to what official builds do.
 
 ### Set up the build target
   Click the `Run` menu option and select `Edit Configurations`. Click the + to add a template and select `Go Build`
