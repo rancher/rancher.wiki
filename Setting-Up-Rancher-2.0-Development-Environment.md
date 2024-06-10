@@ -1,0 +1,1 @@
+## Moved to [Setting Up Rancher Development Environment](https://github.com/rancher/rancher/wiki/Setting-Up-Rancher-Development-Environment)
