@@ -105,6 +105,9 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
     - `CATTLE_DEV_MODE` set to `30` (avoids losing cattle election in local dev env)
     - `CATTLE_SYSTEM_CHART_DEFAULT_BRANCH` set to `dev-vX.Y` where X is the targeted major and Y is the targeted minor version (eg. `dev-v2.8` or `dev-v2.9`)
     - `CATTLE_BOOTSTRAP_PASSWORD` set to `adminadminadmin` (avoids the need to go back to kubectl to get it)
+  - If you intend to bring up downstream clusters using the dev environment, set the following environment variables:
+    - `CATTLE_SYSTEM_AGENT_INSTALL_SCRIPT` to `https://github.com/rancher/system-agent/releases/download/v0.3.5-rc2/install.sh`
+    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-`.
 
 ### (Optional) Add k3d to the "Before launch" Section
   Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
@@ -155,11 +158,14 @@ Inside your launch.json file add the following content.
     "mode": "debug",
     "program": "main.go",
     "env": {
-            // Enter the path of kubeconfig of a running cluster or delete the line to use the default KUBECONFIG.
+        // Enter the path of kubeconfig of a running cluster or delete the line to use the default KUBECONFIG.
         "KUBECONFIG": "<KUBE_CONFIG_PATH>",
         "CATTLE_DEV_MODE": "30",
         "CATTLE_SYSTEM_CHART_DEFAULT_BRANCH": "release-v2.7",
         "CATTLE_BOOTSTRAP_PASSWORD": "<admin_password>",
+        // If you intend to bring up downstream clusters using the dev environment, set the following environment variables:
+        "CATTLE_SYSTEM_AGENT_INSTALL_SCRIPT": "https://github.com/rancher/system-agent/releases/download/v0.3.5-rc2/install.sh",
+        "CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE": "rancher/system-agent-installer-"
     },
     "output": "rancher_debug",
     "args": [
