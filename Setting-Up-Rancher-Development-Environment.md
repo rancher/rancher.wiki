@@ -4,7 +4,7 @@
 
 [Set up VSCode](#set-up-vscode)
 
-[Setting up and running the Tests](#setting-up-and-running-the-legacy-python-tests)
+[Setting up and running the legacy Python Tests](#setting-up-and-running-the-legacy-python-tests)
 
 [Gotchas](#gotchas)
 
