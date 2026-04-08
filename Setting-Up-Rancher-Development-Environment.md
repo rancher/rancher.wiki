@@ -43,21 +43,22 @@ This page will go over setting up your environment for development work on the c
 
 - ### ngrok
   ngrok allows you to forward an external url to your local webservers. It is available here: https://ngrok.com. On MacOS it can be installed via homebrew with the command `brew install --cask ngrok`. ngrok removes some of the difficulty of container networking. If you do not use ngrok, you will need to ensure you set up container port forwarding in order to be able to use kubectl to manange clusters underneath rancher (like the local dev cluster). Make sure to _create an account_ in order to have the full functionality. 
-The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. If not using a paid version of ngrok with domain reservation drop the hostname field and ngrok will randomly generate one. 
+The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. If not using a paid version of ngrok with domain reservation drop the url field and ngrok will randomly generate one. 
 
 ```yaml
-tunnels:
-    rancher:
-        addr: 8080
-        bind_tls: true
-        proto: http
-        hostname: <requires paid version>
-    webhook:
-        addr: https://localhost:9443
-        bind_tls: true
-        proto: http
-        hostname: <requires paid version>
+endpoints:
+  - name: rancher
+    url: <requires paid version>
+    upstream:
+      url: 8080
+  - name: webhook
+    url: <requires paid version>
+    upstream:
+      url: 9443
 ```
+
+> [!NOTE]
+> The example config was updated to use `endpoints` because, the `tunnels` field is deprecated and was set to be [removed](https://ngrok.com/docs/agent/config/v3#tunnels-deprecated) by the end of 2025.
 
 You can also create an alias for rapid development with ngrok and rancher defaults: `alias ngrok-rancher="ngrok http https://localhost:8443"`
 
