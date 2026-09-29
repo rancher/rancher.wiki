@@ -15,7 +15,7 @@
 
 
 # Setting up for Rancher development
-This page will go over setting up your environment for development work on the current version of rancher. This is primarily built on the premise of setting up in a MacOS environment, but most of it should carry over to linux as well.
+This page will go over setting up your environment for development work on the current version of rancher. This is primarily built on the premise of setting up in a MacOS environment, but most of it should carry over to Linux as well.
 
 ## Install Dependencies
 - ### Go
@@ -108,7 +108,7 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
     - `CATTLE_BOOTSTRAP_PASSWORD` set to `adminadminadmin` (avoids the need to go back to kubectl to get it)
   - If you intend to bring up downstream clusters using the dev environment, set the following environment variables:
     - `CATTLE_SYSTEM_AGENT_INSTALL_SCRIPT` to `https://github.com/rancher/system-agent/releases/download/v0.3.5-rc2/install.sh`
-    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-rancher`.
+    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-`. (this is a prefix, the trailing hyphen is intentional)
 
 ### (Optional) Add k3d to the "Before launch" Section
   Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
