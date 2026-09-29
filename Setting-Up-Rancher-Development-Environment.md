@@ -131,7 +131,7 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
     - `CATTLE_BOOTSTRAP_PASSWORD` set to `adminadminadmin` (avoids the need to go back to kubectl to get it)
   - If you intend to bring up downstream clusters using the dev environment, set the following environment variables:
     - `CATTLE_SYSTEM_AGENT_INSTALL_SCRIPT` to `https://github.com/rancher/system-agent/releases/download/v0.3.5-rc2/install.sh`
-    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-rancher`. (this is a prefix, the trailing hyphen is intentional)
+    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-`. (this is a prefix, the trailing hyphen is intentional)
 
 ### (Optional) Add k3d to the "Before launch" Section
   Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
