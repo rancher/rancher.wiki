@@ -1,8 +1,12 @@
+[Overview](#overview)
+
 [Setting up for Rancher development](#setting-up-for-rancher-development)
 
 [Set up GoLand](#set-up-goland)
 
 [Set up VSCode](#set-up-vscode)
+
+[Important Environment Variables](#important-environment-variables)
 
 [Setting up and running the legacy Python Tests](#setting-up-and-running-the-legacy-python-tests)
 
@@ -12,7 +16,26 @@
 
 [Learning Resources](#learning-resources)
 
+# Overview
 
+To develop rancher, you will probably either use it to deploy a Kubernetes cluster somewhere, or to import an existing cluster.
+A cluster that Rancher creates/manages is called a **downstream** cluster.
+
+As Rancher itself needs a k8s cluster to run, this is called the **upstream** cluster (usually presented as "local" inside Rancher).
+Rancher can run inside this cluster, or access it using the API (providing the Kubeconfig).
+We have a few easy options for this setup: 
+
+- using the Docker image with its embedded k3s;
+- creating a K3s cluster with K3D;
+- using Rancher Desktop's embedded K3s;
+- using an existing Kubernetes Cluster
+
+The Downstream Clusters need to be able to establish a connection with Rancher.
+It also requires TLS for this connection.
+If they are in the same network, using the self-signed certificate and the LAN address will suffice.
+If deploying outside the local network, the easy option is to use a Tunneling solution like [Ngrok](#ngrok), Pangolin, Netbird, Tailscale, etc.
+
+If using these tunnels, check the [Certs](#certs) section.
 
 # Setting up for Rancher development
 This page will go over setting up your environment for development work on the current version of rancher. This is primarily built on the premise of setting up in a MacOS environment, but most of it should carry over to Linux as well.
@@ -43,16 +66,16 @@ This page will go over setting up your environment for development work on the c
 
 - ### ngrok
   ngrok allows you to forward an external url to your local webservers. It is available here: https://ngrok.com. On MacOS it can be installed via homebrew with the command `brew install --cask ngrok`. ngrok removes some of the difficulty of container networking. If you do not use ngrok, you will need to ensure you set up container port forwarding in order to be able to use kubectl to manange clusters underneath rancher (like the local dev cluster). Make sure to _create an account_ in order to have the full functionality. 
-The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. If not using a paid version of ngrok with domain reservation drop the url field and ngrok will randomly generate one. 
+The ngrok config file is stored by default at `~/.ngrok2/ngrok.yml` and can be updated with the below example config to run Rancher and the rancher-webhook at the same time. Depending on current ngrok policies, a paid version of ngrok may be needed for domain reservation. If so, drop url field and ngrok will randomly generate one. 
 
 ```yaml
 endpoints:
   - name: rancher
-    url: <requires paid version>
+    url: <url>
     upstream:
       url: 8080
   - name: webhook
-    url: <requires paid version>
+    url: <url>
     upstream:
       url: 9443
 ```
@@ -108,7 +131,7 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
     - `CATTLE_BOOTSTRAP_PASSWORD` set to `adminadminadmin` (avoids the need to go back to kubectl to get it)
   - If you intend to bring up downstream clusters using the dev environment, set the following environment variables:
     - `CATTLE_SYSTEM_AGENT_INSTALL_SCRIPT` to `https://github.com/rancher/system-agent/releases/download/v0.3.5-rc2/install.sh`
-    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-`. (this is a prefix, the trailing hyphen is intentional)
+    - `CATTLE_SYSTEM_AGENT_INSTALLER_IMAGE` to `rancher/system-agent-installer-rancher`. (this is a prefix, the trailing hyphen is intentional)
 
 ### (Optional) Add k3d to the "Before launch" Section
   Click the "Before launch" dropdown and create an external tool. You can create two external tools that run the following in sequence:
@@ -122,6 +145,16 @@ This is necessary to avoid [a golang 1.22 issue](https://github.com/golang/go/is
 
 ### Run
 Start the build in GoLand. The service will be available at http://localhost:8080. Ignore the scary cert warning (or use ngrok as a way around.
+
+
+### Important Environment Variables
+
+- REPO: when building images locally, this is applied to all images.
+
+- CATTLE_AGENT_IMAGE : when building images locally, this may be set to an image tag that does not exist in a public registry.
+  You can change it using the `${IMAGE_REPO}` and `${VERSION}` env variables during build, and either set it to a known image (if not making changes to the agent), or publish the image to a registry (and setting the IMAGE_REPO accordingly).
+
+- CATTLE_AGENT_TLS_MODE : changes Rancher behavior when validating TLS certs. See the [Certs](#certs) section.
 
 ### Work with dependent libraries
 
@@ -328,6 +361,23 @@ Check your kubectl context
 
 `Firefox can’t establish a connection to the server at wss://$YOUR_NAME_HERE/v3/subscribe?sockId=1`.
 [Firefox has a bug with self-signed certificates on Web Sockets](https://bugzilla.mozilla.org/show_bug.cgi?id=594502) as of March 2023.
+
+## Certs
+
+When exposing Rancher behind a proxy, or tunneling solution, you will usually have a TLS cert in front of Rancher.
+In this case, you must set rancher to use it and ignore the Cluster generate cert.
+Make sure the following options are set:
+
+CLI Arg: `--no-cacerts`,
+Env variable: `CATTLE_AGENT_TLS_MODE="system-store"`
+
+If installing with Helm, this can be achieved with the following values:
+```yaml
+tls: external
+extraEnv:
+  - name: CATTLE_AGENT_TLS_MODE
+    value: system-store
+``` 
 
 # Next Steps
 
